@@ -1,0 +1,187 @@
+'use client';
+
+import Image from 'next/image';
+import Link from 'next/link';
+import { useTranslations } from 'next-intl';
+import { Heart, ShoppingBag, Star } from 'lucide-react';
+import { toast } from 'sonner';
+import { PriceDisplay } from '@/components/shared/price-display';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { useCurrentUser, useToggleWishlistMutation } from '@/hooks/use-scentora-queries';
+import { getLocalizedField } from '@/lib/format';
+import { cn } from '@/lib/utils';
+import { useAppStore } from '@/stores/use-app-store';
+import type { ProductWithRelations } from '@/types/domain';
+
+export function ProductCard({ product }: { product: ProductWithRelations }) {
+  const t = useTranslations();
+  const locale = useAppStore((s) => s.locale);
+  const addToCart = useAppStore((s) => s.addToCart);
+  const setCartDrawerOpen = useAppStore((s) => s.setCartDrawerOpen);
+
+  const { data: user } = useCurrentUser();
+  const wishlistMutation = useToggleWishlistMutation();
+
+  const isWishlisted = user?.wishlistProductIds.includes(product.id) ?? false;
+  const preferredVariant =
+    product.variants.find((v) => v.sizeMl === 50 && v.stock > 0) ??
+    product.variants.find((v) => v.stock > 0) ??
+    product.variants[0];
+
+  const handleQuickAdd = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (!preferredVariant || preferredVariant.stock <= 0) {
+      toast.error(t('common.outOfStock'));
+      return;
+    }
+    const res = addToCart(
+      {
+        productId: product.id,
+        variantId: preferredVariant.id,
+        vendorId: product.vendorId,
+        quantity: 1,
+      },
+      preferredVariant.stock
+    );
+    if (res.capped) {
+      toast.info(t('cart.stockCapReached'));
+    } else {
+      toast.success(
+        `${getLocalizedField(product.name, product.nameKm, locale)} (${preferredVariant.sizeMl}ml)`,
+        { description: t('product.addedToBag') }
+      );
+      setCartDrawerOpen(true);
+    }
+  };
+
+  const handleToggleWishlist = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (!user) {
+      toast.info(t('checkout.signInRequired'));
+      return;
+    }
+    wishlistMutation.mutate(product.id, {
+      onSuccess: (nextList) => {
+        const added = nextList.includes(product.id);
+        toast.success(added ? t('product.removeFromWishlist') : t('common.save'));
+      },
+    });
+  };
+
+  return (
+    <article className="group flex flex-col overflow-hidden rounded-xl border border-border/80 bg-card transition-all duration-300 hover:border-[#C2A061]/60 hover:shadow-[0_12px_36px_-16px_rgba(23,22,21,0.18)]">
+      <Link
+        href={`/products/${product.slug}`}
+        className="relative aspect-[3/4] w-full overflow-hidden bg-[#171615]"
+      >
+        <Image
+          src={product.images[0] ?? '/images/perfumes/oud-noir.jpg'}
+          alt={product.name}
+          fill
+          className="object-cover transition-transform duration-700 group-hover:scale-105"
+          sizes="(max-width: 1024px) 50vw, 33vw"
+        />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/15" />
+
+        <div className="absolute top-2 left-2 flex flex-wrap gap-1 sm:top-3 sm:left-3 sm:gap-1.5">
+          <Badge className="border-none bg-[#171615]/85 px-1.5 py-0.5 text-[9px] tracking-widest text-[#E8DFD1] backdrop-blur-sm sm:px-2 sm:text-[10px]">
+            {product.concentration}
+          </Badge>
+          {product.totalStock <= 0 && (
+            <Badge variant="destructive" className="px-1.5 py-0.5 text-[9px] sm:text-[10px]">
+              {t('common.outOfStock')}
+            </Badge>
+          )}
+        </div>
+
+        <button
+          type="button"
+          onClick={handleToggleWishlist}
+          aria-label={isWishlisted ? t('product.removeFromWishlist') : t('product.addToWishlist')}
+          className={cn(
+            'absolute top-2 right-2 flex size-7 items-center justify-center rounded-full bg-white/90 text-[#171615] shadow-sm backdrop-blur-sm transition-transform hover:scale-105 cursor-pointer sm:top-3 sm:right-3 sm:size-8',
+            isWishlisted && 'bg-[#C2A061] text-[#171615]'
+          )}
+        >
+          <Heart className={cn('size-3.5 sm:size-4', isWishlisted && 'fill-current')} />
+        </button>
+
+        {/* Volume pills over bottom edge */}
+        <div className="absolute right-2 bottom-2 left-2 flex items-center justify-between gap-1 sm:right-3 sm:bottom-3 sm:left-3">
+          <div className="flex flex-wrap gap-1">
+            {product.variants.map((v) => (
+              <span
+                key={v.id}
+                className={cn(
+                  'rounded bg-black/65 px-1 py-0.5 text-[9px] font-medium text-[#FAF7F2] backdrop-blur-xs sm:px-1.5 sm:text-[10px]',
+                  v.stock === 0 && 'opacity-45 line-through'
+                )}
+              >
+                {v.sizeMl}ml
+              </span>
+            ))}
+          </div>
+          {product.ratingAverage > 0 && (
+            <span className="inline-flex shrink-0 items-center gap-0.5 rounded bg-black/65 px-1 py-0.5 text-[10px] font-medium text-[#F5D99B] backdrop-blur-xs sm:gap-1 sm:px-1.5 sm:text-[11px]">
+              <Star className="size-2.5 fill-current sm:size-3" />
+              {product.ratingAverage.toFixed(1)}
+            </span>
+          )}
+        </div>
+      </Link>
+
+      <div className="flex flex-1 flex-col p-2.5 sm:p-4">
+        <div className="flex items-center justify-between gap-1.5 text-[10px] tracking-wider uppercase sm:gap-2 sm:text-[11px]">
+          <span className="truncate font-semibold text-[#9A7A3F]">{product.brand.name}</span>
+          <span className="hidden truncate text-muted-foreground sm:inline">
+            {getLocalizedField(product.category.name, product.category.nameKm, locale)}
+          </span>
+        </div>
+
+        <Link
+          href={`/products/${product.slug}`}
+          className="mt-1 line-clamp-1 font-display text-base font-medium leading-snug text-foreground transition-colors hover:text-[#9A7A3F] sm:mt-1.5 sm:text-xl"
+        >
+          {getLocalizedField(product.name, product.nameKm, locale)}
+        </Link>
+
+        <p className="mt-0.5 line-clamp-1 text-[11px] text-muted-foreground sm:mt-1 sm:text-xs">
+          {getLocalizedField(product.subtitle, product.subtitleKm, locale)}
+        </p>
+
+        <Link
+          href={`/vendors/${product.vendor.slug}`}
+          className="mt-1.5 truncate text-[11px] text-muted-foreground underline-offset-4 hover:text-foreground hover:underline sm:mt-2 sm:text-xs"
+        >
+          {getLocalizedField(product.vendor.shopName, product.vendor.shopNameKm, locale)}
+        </Link>
+
+        <div className="mt-auto flex flex-col gap-2 pt-3 sm:flex-row sm:items-end sm:justify-between sm:pt-4">
+          <div className="min-w-0">
+            <span className="block text-[9px] tracking-wider text-muted-foreground uppercase sm:text-[10px]">
+              {t('catalog.fromPrice')}
+            </span>
+            <PriceDisplay
+              amountUsd={product.minPriceUsd}
+              className="text-sm font-semibold text-foreground sm:text-base"
+            />
+          </div>
+
+          <Button
+            size="sm"
+            variant="outline"
+            disabled={!preferredVariant || preferredVariant.stock <= 0}
+            onClick={handleQuickAdd}
+            className="w-full border-[#171615]/20 text-xs hover:border-[#171615] hover:bg-[#171615] hover:text-[#FAF7F2] sm:w-auto"
+          >
+            <ShoppingBag className="size-3.5" />
+            <span className="truncate">{t('catalog.quickAdd')}</span>
+          </Button>
+        </div>
+      </div>
+    </article>
+  );
+}
