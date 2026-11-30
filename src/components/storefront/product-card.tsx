@@ -47,6 +47,7 @@ export function ProductCard({ product }: { product: ProductWithRelations }) {
     );
     if (res.capped) {
       toast.info(t('cart.stockCapReached'));
+      setCartDrawerOpen(true);
     } else {
       toast.success(
         `${getLocalizedField(product.name, product.nameKm, locale)} (${preferredVariant.sizeMl}ml)`,
@@ -148,18 +149,14 @@ export function ProductCard({ product }: { product: ProductWithRelations }) {
           {getLocalizedField(product.name, product.nameKm, locale)}
         </Link>
 
-        <p className="mt-0.5 line-clamp-1 text-[11px] text-muted-foreground sm:mt-1 sm:text-xs">
-          {getLocalizedField(product.subtitle, product.subtitleKm, locale)}
-        </p>
-
-        <Link
+        {/* <Link
           href={`/vendors/${product.vendor.slug}`}
-          className="mt-1.5 truncate text-[11px] text-muted-foreground underline-offset-4 hover:text-foreground hover:underline sm:mt-2 sm:text-xs"
+          className="mt-1 truncate text-[11px] text-muted-foreground underline-offset-4 hover:text-foreground hover:underline sm:mt-1.5 sm:text-xs"
         >
           {getLocalizedField(product.vendor.shopName, product.vendor.shopNameKm, locale)}
-        </Link>
+        </Link> */}
 
-        <div className="mt-auto flex flex-col gap-2 pt-3 sm:flex-row sm:items-end sm:justify-between sm:pt-4">
+        <div className="mt-auto flex flex-col gap-2.5 pt-3 sm:pt-4">
           <div className="min-w-0">
             <span className="block text-[9px] tracking-wider text-muted-foreground uppercase sm:text-[10px]">
               {t('catalog.fromPrice')}
@@ -171,14 +168,18 @@ export function ProductCard({ product }: { product: ProductWithRelations }) {
           </div>
 
           <Button
-            size="sm"
+            type="button"
             variant="outline"
             disabled={!preferredVariant || preferredVariant.stock <= 0}
             onClick={handleQuickAdd}
-            className="w-full border-[#171615]/20 text-xs hover:border-[#171615] hover:bg-[#171615] hover:text-[#FAF7F2] sm:w-auto"
+            className="h-8 w-full min-w-0 border-[#171615]/25 bg-background px-2.5 text-[11px] font-medium text-[#171615] hover:border-[#171615] hover:bg-[#171615] hover:text-[#FAF7F2] sm:h-9 sm:px-3 sm:text-xs"
           >
-            <ShoppingBag className="size-3.5" />
-            <span className="truncate">{t('catalog.quickAdd')}</span>
+            <ShoppingBag className="size-3.5 shrink-0" />
+            <span className="truncate">
+              {!preferredVariant || preferredVariant.stock <= 0
+                ? t('common.outOfStock')
+                : t('catalog.quickAdd')}
+            </span>
           </Button>
         </div>
       </div>

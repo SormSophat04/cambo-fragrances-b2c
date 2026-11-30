@@ -137,6 +137,7 @@ export function ProductDetailView({ slug }: { slug: string }) {
     );
     if (res.capped) {
       toast.info(t('cart.stockCapReached'));
+      setCartDrawerOpen(true);
     } else {
       toast.success(
         `${getLocalizedField(product.name, product.nameKm, locale)} (${activeVariant.sizeMl}ml)`,
@@ -339,13 +340,16 @@ export function ProductDetailView({ slug }: { slug: string }) {
             </div>
 
             <Button
+              type="button"
               size="lg"
               disabled={!activeVariant || activeVariant.stock <= 0}
               onClick={handleAddToBag}
-              className="h-11 flex-1 bg-[#171615] text-sm font-semibold text-[#FAF7F2] hover:bg-[#2C2926]"
+              className="h-11 w-full bg-[#171615] text-sm font-semibold text-[#FAF7F2] hover:bg-[#2C2926] sm:w-auto sm:flex-1"
             >
               <ShoppingBag className="size-4 text-[#C2A061]" />
-              {t('product.addToBag')}
+              {!activeVariant || activeVariant.stock <= 0
+                ? t('common.outOfStock')
+                : t('product.addToBag')}
             </Button>
 
             <Button

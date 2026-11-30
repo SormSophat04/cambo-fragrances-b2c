@@ -114,6 +114,24 @@ export const authService = {
     );
   },
 
+  async updateDefaultAddress(userId: string, address: ShippingAddress): Promise<User> {
+    return simulateLatency(() =>
+      mutateMockDb((db) => {
+        const user = db.users.find((u) => u.id === userId);
+        if (!user) throw new Error('USER_NOT_FOUND');
+        user.defaultAddress = {
+          fullName: address.fullName.trim(),
+          phone: address.phone.trim(),
+          province: address.province.trim(),
+          district: address.district.trim(),
+          streetAddress: address.streetAddress.trim(),
+          notes: address.notes?.trim() || undefined,
+        };
+        return { ...user };
+      }), 15
+    );
+  },
+
   async toggleWishlist(userId: string, productId: string): Promise<string[]> {
     return simulateLatency(() =>
       mutateMockDb((db) => {

@@ -24,7 +24,7 @@ export function CartDrawer() {
   const removeFromCart = useAppStore((s) => s.removeFromCart);
 
   const productIds = Array.from(new Set(cart.map((c) => c.productId)));
-  const { data: products = [] } = useProductsByIds(productIds);
+  const { data: products = [], isLoading, isFetching } = useProductsByIds(productIds);
 
   const lines = cart
     .map((item) => {
@@ -36,10 +36,14 @@ export function CartDrawer() {
     .filter((x): x is NonNullable<typeof x> => x !== null);
 
   const subtotalUsd = lines.reduce((sum, l) => sum + l.lineTotalUsd, 0);
+  const isResolvingItems = cart.length > 0 && lines.length === 0 && (isLoading || isFetching);
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
-      <SheetContent side="right" className="flex w-full flex-col bg-[#FAF7F2] p-0 sm:max-w-md">
+      <SheetContent
+        side="right"
+        className="flex flex-col bg-[#FAF7F2] p-0 data-[side=right]:w-full data-[side=right]:sm:max-w-md"
+      >
         <SheetHeader className="border-b border-border px-5 py-4 text-left">
           <SheetTitle className="flex items-center gap-2 font-display text-2xl">
             <ShoppingBag className="size-5 text-[#9A7A3F]" />
@@ -50,7 +54,11 @@ export function CartDrawer() {
           </SheetTitle>
         </SheetHeader>
 
-        {lines.length === 0 ? (
+        {isResolvingItems ? (
+          <div className="flex flex-1 items-center justify-center px-6 text-sm text-muted-foreground">
+            {t('common.loading')}
+          </div>
+        ) : lines.length === 0 ? (
           <div className="flex flex-1 flex-col items-center justify-center px-6 text-center">
             <div className="mb-4 flex size-14 items-center justify-center rounded-full bg-[#F4ECDF] text-[#9A7A3F]">
               <ShoppingBag className="size-6" />
@@ -162,16 +170,17 @@ export function CartDrawer() {
                   <PriceDisplay amountUsd={subtotalUsd} showSecondary className="text-base font-semibold" />
                 </div>
                 <Separator />
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                   <Button
                     variant="outline"
+                    className="h-10 w-full"
                     onClick={() => setOpen(false)}
                     render={<Link href="/cart" />}
                   >
                     {t('cart.title')}
                   </Button>
                   <Button
-                    className="bg-[#171615] text-[#FAF7F2] hover:bg-[#2C2926]"
+                    className="h-10 w-full bg-[#171615] text-[#FAF7F2] hover:bg-[#2C2926]"
                     onClick={() => setOpen(false)}
                     render={<Link href="/checkout" />}
                   >

@@ -13,6 +13,8 @@ import {
   CreditCard,
   Info,
   Lock,
+  MapPin,
+  Pencil,
   QrCode,
   ShoppingBag,
   Smartphone,
@@ -21,6 +23,7 @@ import { toast } from 'sonner';
 import { EmptyState } from '@/components/shared/empty-state';
 import { PriceDisplay } from '@/components/shared/price-display';
 import { Alert, AlertDescription } from '@/components/ui/alert';
+import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -38,6 +41,7 @@ import {
   useCurrentUser,
   usePlatformSettings,
   useProductsByIds,
+  useUpdateDefaultAddressMutation,
 } from '@/hooks/use-scentora-queries';
 import { cn } from '@/lib/utils';
 import { catalogService } from '@/services/catalog.service';
@@ -66,12 +70,16 @@ export default function CheckoutPage() {
   const productIds = Array.from(new Set(cart.map((c) => c.productId)));
   const { data: products = [] } = useProductsByIds(productIds);
   const checkoutMutation = useCheckoutMutation();
+  const updateDefaultAddress = useUpdateDefaultAddressMutation();
 
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('ABA_KHQR');
   const [placedOrders, setPlacedOrders] = useState<Order[] | null>(null);
+  const [editModeOverride, setEditModeOverride] = useState<boolean | null>(null);
+  const [addressSnapshot, setAddressSnapshot] = useState<CheckoutFormValues | null>(null);
 
   const form = useForm<CheckoutFormValues>({
     resolver: zodResolver(checkoutSchema),
+    shouldUnregister: false,
     defaultValues: {
       fullName: '',
       phone: '',
@@ -81,7 +89,8 @@ export default function CheckoutPage() {
       notes: '',
     },
   });
-  const watchedProvince = useWatch({ control: form.control, name: 'province' });
+  const watchedValues = useWatch({ control: form.control });
+  const watchedProvince = watchedValues.province;
 
   useEffect(() => {
     if (user) {
@@ -95,6 +104,68 @@ export default function CheckoutPage() {
       });
     }
   }, [user, form]);
+
+  const savedAddr = user?.defaultAddress;
+  const hasSavedAddress = Boolean(
+    savedAddr &&
+      savedAddr.fullName?.trim().length >= 2 &&
+      savedAddr.phone?.trim().length >= 8 &&
+      savedAddr.province?.trim().length >= 2 &&
+      savedAddr.district?.trim().length >= 2 &&
+      savedAddr.streetAddress?.trim().length >= 4
+  );
+
+  const displayFullName = watchedValues.fullName || savedAddr?.fullName || user?.fullName || '';
+  const displayPhone = watchedValues.phone || savedAddr?.phone || user?.phone || '';
+  const displayProvince = watchedValues.province || savedAddr?.province || 'Phnom Penh';
+  const displayDistrict = watchedValues.district || savedAddr?.district || '';
+  const displayStreet = watchedValues.streetAddress || savedAddr?.streetAddress || '';
+  const displayNotes = watchedValues.notes ?? savedAddr?.notes ?? '';
+
+  const hasAddressErrors = Boolean(
+    form.formState.errors.fullName ||
+      form.formState.errors.phone ||
+      form.formState.errors.province ||
+      form.formState.errors.district ||
+      form.formState.errors.streetAddress
+  );
+
+  const isEditingLocation =
+    hasAddressErrors || (editModeOverride !== null ? editModeOverride : !hasSavedAddress);
+
+  const handleStartEditLocation = () => {
+    setAddressSnapshot(form.getValues());
+    setEditModeOverride(true);
+  };
+
+  const handleCancelEditLocation = () => {
+    if (addressSnapshot) {
+      form.reset(addressSnapshot);
+    }
+    setEditModeOverride(false);
+  };
+
+  const handleSaveLocation = async () => {
+    const valid = await form.trigger([
+      'fullName',
+      'phone',
+      'province',
+      'district',
+      'streetAddress',
+      'notes',
+    ]);
+    if (!valid) return;
+    const values = form.getValues();
+    updateDefaultAddress.mutate(values, {
+      onSuccess: () => {
+        setEditModeOverride(false);
+        toast.success(t('checkout.locationSaved'));
+      },
+      onError: () => {
+        toast.error('Unable to update delivery location');
+      },
+    });
+  };
 
   const lines = useMemo(
     () =>
@@ -273,66 +344,147 @@ export default function CheckoutPage() {
       >
         <div className="space-y-8 lg:col-span-7">
           {/* Delivery Details */}
-          <div className="space-y-5 rounded-xl border border-border bg-card p-6">
-            <h2 className="font-display text-2xl font-medium">{t('checkout.shippingTitle')}</h2>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div className="space-y-1.5">
-                <Label htmlFor="fullName">{t('checkout.fullName')}</Label>
-                <Input id="fullName" {...form.register('fullName')} />
-                {form.formState.errors.fullName && (
-                  <p className="text-xs text-destructive">
-                    {form.formState.errors.fullName.message}
-                  </p>
-                )}
-              </div>
-              <div className="space-y-1.5">
-                <Label htmlFor="phone">{t('checkout.phone')}</Label>
-                <Input id="phone" placeholder="+855 12 345 678" {...form.register('phone')} />
-                {form.formState.errors.phone && (
-                  <p className="text-xs text-destructive">{form.formState.errors.phone.message}</p>
-                )}
-              </div>
-              <div className="space-y-1.5">
-                <Label>{t('checkout.province')}</Label>
-                <Select
-                  value={watchedProvince ?? 'Phnom Penh'}
-                  onValueChange={(v) => form.setValue('province', v ?? 'Phnom Penh')}
+          <div className="space-y-4 rounded-xl border border-border bg-card p-6">
+            <div className="flex items-center justify-between gap-3">
+              <h2 className="font-display text-2xl font-medium">{t('checkout.shippingTitle')}</h2>
+              {!isEditingLocation && (
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={handleStartEditLocation}
+                  className="gap-1.5 border-[#C2A061]/50 text-xs hover:border-[#171615] hover:bg-[#171615] hover:text-[#FAF7F2]"
                 >
-                  <SelectTrigger className="w-full bg-background">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {CAMBODIA_PROVINCES.map((prov) => (
-                      <SelectItem key={prov} value={prov}>
-                        {prov}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
-              <div className="space-y-1.5">
-                <Label htmlFor="district">{t('checkout.district')}</Label>
-                <Input id="district" placeholder="BKK1 / Daun Penh" {...form.register('district')} />
-                {form.formState.errors.district && (
-                  <p className="text-xs text-destructive">
-                    {form.formState.errors.district.message}
-                  </p>
-                )}
-              </div>
-              <div className="space-y-1.5 sm:col-span-2">
-                <Label htmlFor="streetAddress">{t('checkout.streetAddress')}</Label>
-                <Input id="streetAddress" {...form.register('streetAddress')} />
-                {form.formState.errors.streetAddress && (
-                  <p className="text-xs text-destructive">
-                    {form.formState.errors.streetAddress.message}
-                  </p>
-                )}
-              </div>
-              <div className="space-y-1.5 sm:col-span-2">
-                <Label htmlFor="notes">{t('checkout.notes')}</Label>
-                <Textarea id="notes" rows={2} {...form.register('notes')} />
-              </div>
+                  <Pencil className="size-3.5" />
+                  {t('checkout.changeLocation')}
+                </Button>
+              )}
             </div>
+
+            {!isEditingLocation ? (
+              <div className="rounded-xl border border-[#C2A061]/40 bg-[#FAF7F2] p-4">
+                <div className="flex items-start gap-3">
+                  <div className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-full bg-[#F4ECDF] text-[#9A7A3F]">
+                    <MapPin className="size-4.5" />
+                  </div>
+                  <div className="min-w-0 flex-1 space-y-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <Badge
+                        variant="outline"
+                        className="border-[#C2A061]/50 bg-[#F4ECDF] text-[10px] tracking-wider text-[#7A5E2B] uppercase"
+                      >
+                        {t('checkout.defaultLocation')}
+                      </Badge>
+                    </div>
+                    <p className="text-sm font-semibold text-foreground">
+                      {displayFullName}
+                      {displayPhone && (
+                        <span className="ml-2 font-normal text-muted-foreground">
+                          · {displayPhone}
+                        </span>
+                      )}
+                    </p>
+                    <p className="text-sm text-muted-foreground">
+                      {[displayStreet, displayDistrict, displayProvince].filter(Boolean).join(', ')}
+                    </p>
+                    {displayNotes && (
+                      <p className="pt-0.5 text-xs italic text-muted-foreground">{displayNotes}</p>
+                    )}
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <div className="space-y-4">
+                {!hasSavedAddress && (
+                  <p className="text-xs text-muted-foreground">{t('checkout.noDefaultLocation')}</p>
+                )}
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div className="space-y-1.5">
+                    <Label htmlFor="fullName">{t('checkout.fullName')}</Label>
+                    <Input id="fullName" {...form.register('fullName')} />
+                    {form.formState.errors.fullName && (
+                      <p className="text-xs text-destructive">
+                        {form.formState.errors.fullName.message}
+                      </p>
+                    )}
+                  </div>
+                  <div className="space-y-1.5">
+                    <Label htmlFor="phone">{t('checkout.phone')}</Label>
+                    <Input id="phone" placeholder="+855 12 345 678" {...form.register('phone')} />
+                    {form.formState.errors.phone && (
+                      <p className="text-xs text-destructive">
+                        {form.formState.errors.phone.message}
+                      </p>
+                    )}
+                  </div>
+                  <div className="space-y-1.5">
+                    <Label>{t('checkout.province')}</Label>
+                    <Select
+                      value={watchedProvince ?? 'Phnom Penh'}
+                      onValueChange={(v) => form.setValue('province', v ?? 'Phnom Penh')}
+                    >
+                      <SelectTrigger className="w-full bg-background">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {CAMBODIA_PROVINCES.map((prov) => (
+                          <SelectItem key={prov} value={prov}>
+                            {prov}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <div className="space-y-1.5">
+                    <Label htmlFor="district">{t('checkout.district')}</Label>
+                    <Input
+                      id="district"
+                      placeholder="BKK1 / Daun Penh"
+                      {...form.register('district')}
+                    />
+                    {form.formState.errors.district && (
+                      <p className="text-xs text-destructive">
+                        {form.formState.errors.district.message}
+                      </p>
+                    )}
+                  </div>
+                  <div className="space-y-1.5 sm:col-span-2">
+                    <Label htmlFor="streetAddress">{t('checkout.streetAddress')}</Label>
+                    <Input id="streetAddress" {...form.register('streetAddress')} />
+                    {form.formState.errors.streetAddress && (
+                      <p className="text-xs text-destructive">
+                        {form.formState.errors.streetAddress.message}
+                      </p>
+                    )}
+                  </div>
+                  <div className="space-y-1.5 sm:col-span-2">
+                    <Label htmlFor="notes">{t('checkout.notes')}</Label>
+                    <Textarea id="notes" rows={2} {...form.register('notes')} />
+                  </div>
+                </div>
+                <div className="flex flex-wrap items-center justify-end gap-2 pt-1">
+                  {hasSavedAddress && (
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="sm"
+                      onClick={handleCancelEditLocation}
+                    >
+                      {t('common.cancel')}
+                    </Button>
+                  )}
+                  <Button
+                    type="button"
+                    size="sm"
+                    disabled={updateDefaultAddress.isPending}
+                    onClick={handleSaveLocation}
+                    className="bg-[#171615] text-[#FAF7F2] hover:bg-[#2C2926]"
+                  >
+                    {t('checkout.saveLocation')}
+                  </Button>
+                </div>
+              </div>
+            )}
           </div>
 
           {/* Payment Simulation Method */}

@@ -1,6 +1,6 @@
 'use client';
 
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { adminService } from '@/services/admin.service';
 import { authService, type LoginInput, type RegisterInput, type UpdateProfileInput } from '@/services/auth.service';
 import { catalogService, type CatalogFilters } from '@/services/catalog.service';
@@ -19,6 +19,7 @@ import type {
   PlatformSettings,
   ProductModerationStatus,
   ReviewModerationStatus,
+  ShippingAddress,
 } from '@/types/domain';
 
 export const queryKeys = {
@@ -127,6 +128,20 @@ export function useUpdateProfileMutation() {
   });
 }
 
+export function useUpdateDefaultAddressMutation() {
+  const qc = useQueryClient();
+  const userId = useAppStore((s) => s.currentUserId);
+  return useMutation({
+    mutationFn: (address: ShippingAddress) => {
+      if (!userId) throw new Error('UNAUTHENTICATED');
+      return authService.updateDefaultAddress(userId, address);
+    },
+    onSuccess: (user) => {
+      qc.invalidateQueries({ queryKey: queryKeys.currentUser(user.id) });
+    },
+  });
+}
+
 export function useToggleWishlistMutation() {
   const qc = useQueryClient();
   const userId = useAppStore((s) => s.currentUserId);
@@ -158,10 +173,12 @@ export function useProductDetail(slug: string) {
 }
 
 export function useProductsByIds(ids: string[]) {
+  const normalizedIds = Array.from(new Set(ids)).sort();
   return useQuery({
-    queryKey: queryKeys.productsByIds(ids),
-    queryFn: () => catalogService.getProductsByIds(ids),
-    enabled: ids.length > 0,
+    queryKey: queryKeys.productsByIds(normalizedIds),
+    queryFn: () => catalogService.getProductsByIds(normalizedIds),
+    enabled: normalizedIds.length > 0,
+    placeholderData: keepPreviousData,
   });
 }
 

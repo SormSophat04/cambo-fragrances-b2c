@@ -1,11 +1,13 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm, useWatch } from 'react-hook-form';
 import { z } from 'zod';
+import { MapPin, Pencil } from 'lucide-react';
 import { toast } from 'sonner';
+import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -36,9 +38,11 @@ export default function AccountProfilePage() {
   const t = useTranslations();
   const { data: user } = useCurrentUser();
   const updateProfile = useUpdateProfileMutation();
+  const [editingLocationOverride, setEditingLocationOverride] = useState<boolean | null>(null);
 
   const form = useForm<ProfileFormValues>({
     resolver: zodResolver(profileSchema),
+    shouldUnregister: false,
     defaultValues: {
       fullName: '',
       phone: '',
@@ -52,6 +56,15 @@ export default function AccountProfilePage() {
   const watchedLocale = useWatch({ control: form.control, name: 'preferredLocale' });
   const watchedCurrency = useWatch({ control: form.control, name: 'preferredCurrency' });
   const watchedProvince = useWatch({ control: form.control, name: 'province' });
+  const watchedDistrict = useWatch({ control: form.control, name: 'district' });
+  const watchedStreet = useWatch({ control: form.control, name: 'streetAddress' });
+
+  const hasSavedLocation = Boolean(
+    user?.defaultAddress &&
+      (user.defaultAddress.streetAddress?.trim() || user.defaultAddress.district?.trim())
+  );
+  const isEditingLocation =
+    editingLocationOverride !== null ? editingLocationOverride : !hasSavedLocation;
 
   useEffect(() => {
     if (user) {
@@ -83,7 +96,10 @@ export default function AccountProfilePage() {
         },
       },
       {
-        onSuccess: () => toast.success(t('account.savedSuccess')),
+        onSuccess: () => {
+          setEditingLocationOverride(null);
+          toast.success(t('account.savedSuccess'));
+        },
         onError: () => toast.error('Unable to update profile'),
       }
     );
@@ -142,35 +158,93 @@ export default function AccountProfilePage() {
 
         <Separator />
 
-        <h2 className="font-display text-xl font-medium">{t('checkout.shippingTitle')}</h2>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div className="space-y-1.5">
-            <Label>{t('checkout.province')}</Label>
-            <Select
-              value={watchedProvince ?? 'Phnom Penh'}
-              onValueChange={(v) => form.setValue('province', v ?? 'Phnom Penh')}
+        <div className="flex items-center justify-between gap-3">
+          <h2 className="font-display text-xl font-medium">{t('checkout.shippingTitle')}</h2>
+          {!isEditingLocation ? (
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => setEditingLocationOverride(true)}
+              className="gap-1.5 border-[#C2A061]/50 text-xs hover:border-[#171615] hover:bg-[#171615] hover:text-[#FAF7F2]"
             >
-              <SelectTrigger className="w-full bg-background">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {CAMBODIA_PROVINCES.map((prov) => (
-                  <SelectItem key={prov} value={prov}>
-                    {prov}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-          <div className="space-y-1.5">
-            <Label htmlFor="prof-district">{t('checkout.district')}</Label>
-            <Input id="prof-district" {...form.register('district')} />
-          </div>
-          <div className="space-y-1.5 sm:col-span-2">
-            <Label htmlFor="prof-street">{t('checkout.streetAddress')}</Label>
-            <Input id="prof-street" {...form.register('streetAddress')} />
-          </div>
+              <Pencil className="size-3.5" />
+              {t('checkout.changeLocation')}
+            </Button>
+          ) : (
+            hasSavedLocation && (
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                onClick={() => {
+                  form.setValue('province', user?.defaultAddress?.province ?? 'Phnom Penh');
+                  form.setValue('district', user?.defaultAddress?.district ?? '');
+                  form.setValue('streetAddress', user?.defaultAddress?.streetAddress ?? '');
+                  setEditingLocationOverride(false);
+                }}
+              >
+                {t('common.cancel')}
+              </Button>
+            )
+          )}
         </div>
+
+        {!isEditingLocation ? (
+          <div className="rounded-xl border border-[#C2A061]/40 bg-[#FAF7F2] p-4">
+            <div className="flex items-start gap-3">
+              <div className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-full bg-[#F4ECDF] text-[#9A7A3F]">
+                <MapPin className="size-4.5" />
+              </div>
+              <div className="min-w-0 flex-1 space-y-1">
+                <Badge
+                  variant="outline"
+                  className="border-[#C2A061]/50 bg-[#F4ECDF] text-[10px] tracking-wider text-[#7A5E2B] uppercase"
+                >
+                  {t('checkout.defaultLocation')}
+                </Badge>
+                <p className="text-sm text-foreground">
+                  {[
+                    watchedStreet || user?.defaultAddress?.streetAddress,
+                    watchedDistrict || user?.defaultAddress?.district,
+                    watchedProvince || user?.defaultAddress?.province,
+                  ]
+                    .filter(Boolean)
+                    .join(', ')}
+                </p>
+              </div>
+            </div>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="space-y-1.5">
+              <Label>{t('checkout.province')}</Label>
+              <Select
+                value={watchedProvince ?? 'Phnom Penh'}
+                onValueChange={(v) => form.setValue('province', v ?? 'Phnom Penh')}
+              >
+                <SelectTrigger className="w-full bg-background">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {CAMBODIA_PROVINCES.map((prov) => (
+                    <SelectItem key={prov} value={prov}>
+                      {prov}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="prof-district">{t('checkout.district')}</Label>
+              <Input id="prof-district" {...form.register('district')} />
+            </div>
+            <div className="space-y-1.5 sm:col-span-2">
+              <Label htmlFor="prof-street">{t('checkout.streetAddress')}</Label>
+              <Input id="prof-street" {...form.register('streetAddress')} />
+            </div>
+          </div>
+        )}
 
         <div className="flex justify-end pt-2">
           <Button
