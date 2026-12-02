@@ -70,7 +70,7 @@ export default function SellerOverviewPage() {
             {t('home.visitBoutique')}
           </Button>
           <Button
-            className="bg-[#171615] text-[#FAF7F2]"
+            className="bg-[#3B241B] text-[#FAF7F2]"
             render={<Link href="/seller/products" />}
           >
             {t('seller.addProduct')}
@@ -134,7 +134,7 @@ export default function SellerOverviewPage() {
                   onClick={() => setTimeframe(tf)}
                   className={`rounded px-2.5 py-1 font-medium transition-colors cursor-pointer ${
                     timeframe === tf
-                      ? 'bg-[#171615] text-[#FAF7F2]'
+                      ? 'bg-[#3B241B] text-[#FAF7F2]'
                       : 'text-muted-foreground hover:text-foreground'
                   }`}
                 >
@@ -161,7 +161,7 @@ export default function SellerOverviewPage() {
                     type="monotone"
                     dataKey="grossUsd"
                     name="Gross ($)"
-                    stroke="#171615"
+                    stroke="#3B241B"
                     strokeWidth={2}
                     fill="url(#goldFill)"
                   />

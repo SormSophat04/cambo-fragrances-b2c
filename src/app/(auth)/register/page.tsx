@@ -84,7 +84,7 @@ export default function RegisterPage() {
 
       <Alert className="border-[#C2A061]/50 bg-[#F4ECDF]/70">
         <Info className="size-4 text-[#9A7A3F]" />
-        <AlertDescription className="text-xs text-[#3F3931]">
+        <AlertDescription className="text-xs text-[#4A2E23]">
           {t('auth.customerNote')}
         </AlertDescription>
       </Alert>
@@ -146,7 +146,7 @@ export default function RegisterPage() {
           type="submit"
           size="lg"
           disabled={registerMutation.isPending}
-          className="h-10 w-full bg-[#171615] text-[#FAF7F2] hover:bg-[#2C2926]"
+          className="h-10 w-full bg-[#3B241B] text-[#FAF7F2] hover:bg-[#523428]"
         >
           {t('auth.registerButton')}
         </Button>

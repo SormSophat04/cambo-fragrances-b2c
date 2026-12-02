@@ -125,7 +125,7 @@ export default function BecomeSellerPage() {
           Provisioned Admin accounts govern seller applications and marketplace compliance in the
           Admin Console rather than applying as vendors.
         </p>
-        <Button className="bg-[#171615] text-[#FAF7F2]" render={<Link href="/admin/applications" />}>
+        <Button className="bg-[#3B241B] text-[#FAF7F2]" render={<Link href="/admin/applications" />}>
           Review Seller Applications
           <ArrowRight className="size-4" />
         </Button>
@@ -207,7 +207,7 @@ export default function BecomeSellerPage() {
                   s.done
                     ? 'bg-emerald-700 text-white'
                     : s.active
-                      ? 'bg-[#171615] text-[#C2A061]'
+                      ? 'bg-[#3B241B] text-[#C2A061]'
                       : 'bg-muted text-muted-foreground'
                 }`}
               >
@@ -257,7 +257,7 @@ export default function BecomeSellerPage() {
           </div>
           <Button
             size="lg"
-            className="bg-[#171615] text-[#FAF7F2] hover:bg-[#2C2926]"
+            className="bg-[#3B241B] text-[#FAF7F2] hover:bg-[#523428]"
             render={<Link href="/seller" />}
           >
             <Store className="size-4 text-[#C2A061]" />
@@ -362,7 +362,7 @@ export default function BecomeSellerPage() {
           </div>
 
           <Button
-            className="bg-[#171615] text-[#FAF7F2]"
+            className="bg-[#3B241B] text-[#FAF7F2]"
             onClick={() => setReapplying(true)}
           >
             {t('account.reapplyButton')}
@@ -537,7 +537,7 @@ export default function BecomeSellerPage() {
               type="submit"
               size="lg"
               disabled={submitMutation.isPending}
-              className="bg-[#171615] text-[#FAF7F2] hover:bg-[#2C2926]"
+              className="bg-[#3B241B] text-[#FAF7F2] hover:bg-[#523428]"
             >
               {t('account.submitApplication')}
             </Button>

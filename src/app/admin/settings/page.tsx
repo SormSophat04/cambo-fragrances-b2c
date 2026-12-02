@@ -194,7 +194,7 @@ export default function AdminSettingsPage() {
               <Button
                 type="submit"
                 disabled={updateSettings.isPending}
-                className="bg-[#171615] text-[#FAF7F2]"
+                className="bg-[#3B241B] text-[#FAF7F2]"
               >
                 {t('common.save')}
               </Button>

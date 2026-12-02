@@ -30,7 +30,7 @@ export default function AccountWishlistPage() {
           icon={<Heart className="size-6" />}
           title={t('account.wishlistEmpty')}
           action={
-            <Button className="bg-[#171615] text-[#FAF7F2]" render={<Link href="/catalog" />}>
+            <Button className="bg-[#3B241B] text-[#FAF7F2]" render={<Link href="/catalog" />}>
               {t('cart.continueShopping')}
             </Button>
           }

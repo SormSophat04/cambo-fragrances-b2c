@@ -114,7 +114,7 @@ export default function LoginPage() {
           type="submit"
           size="lg"
           disabled={loginMutation.isPending}
-          className="h-10 w-full bg-[#171615] text-[#FAF7F2] hover:bg-[#2C2926]"
+          className="h-10 w-full bg-[#3B241B] text-[#FAF7F2] hover:bg-[#523428]"
         >
           {t('auth.signInButton')}
         </Button>
@@ -161,7 +161,7 @@ export default function LoginPage() {
                     variant="outline"
                     className={
                       acc.role === 'ADMIN'
-                        ? 'border-[#C2A061] bg-[#171615] text-[10px] text-[#E6C992]'
+                        ? 'border-[#C2A061] bg-[#3B241B] text-[10px] text-[#E6C992]'
                         : acc.vendorStatus === 'SUSPENDED'
                           ? 'border-rose-300 bg-rose-50 text-[10px] text-rose-800'
                           : 'text-[10px]'

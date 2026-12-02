@@ -66,7 +66,7 @@ export function CartDrawer() {
             <p className="font-display text-2xl">{t('cart.emptyTitle')}</p>
             <p className="mt-2 text-sm text-muted-foreground">{t('cart.emptyDesc')}</p>
             <Button
-              className="mt-6 bg-[#171615] text-[#FAF7F2]"
+              className="mt-6 bg-[#3B241B] text-[#FAF7F2]"
               onClick={() => setOpen(false)}
               render={<Link href="/catalog" />}
             >
@@ -85,13 +85,13 @@ export function CartDrawer() {
                     <Link
                       href={`/products/${product.slug}`}
                       onClick={() => setOpen(false)}
-                      className="relative h-24 w-20 shrink-0 overflow-hidden rounded-lg bg-[#1C1B19]"
+                      className="relative h-24 w-20 shrink-0 overflow-hidden rounded-lg border border-border/60 bg-white"
                     >
                       <Image
-                        src={product.images[0] ?? '/images/perfumes/oud-noir.jpg'}
+                        src={product.images[0] ?? '/images/perfumes/lv-ombre-nomade-front.jpg'}
                         alt={product.name}
                         fill
-                        className="object-cover"
+                        className="object-contain p-1.5"
                         sizes="80px"
                       />
                     </Link>
@@ -180,7 +180,7 @@ export function CartDrawer() {
                     {t('cart.title')}
                   </Button>
                   <Button
-                    className="h-10 w-full bg-[#171615] text-[#FAF7F2] hover:bg-[#2C2926]"
+                    className="h-10 w-full bg-[#3B241B] text-[#FAF7F2] hover:bg-[#523428]"
                     onClick={() => setOpen(false)}
                     render={<Link href="/checkout" />}
                   >

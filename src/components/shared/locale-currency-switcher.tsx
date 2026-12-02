@@ -24,15 +24,15 @@ export function LocaleCurrencySwitcher({
     ? 'border-white/15 bg-white/5 text-[#E8DFD1]'
     : 'border-border bg-card text-foreground';
   const activeClass = dark
-    ? 'bg-[#C2A061] text-[#171615] font-semibold'
-    : 'bg-[#171615] text-[#FAF7F2] font-semibold';
+    ? 'bg-[#C2A061] text-[#3B241B] font-semibold'
+    : 'bg-[#3B241B] text-[#FAF7F2] font-semibold';
   const idleClass = dark ? 'hover:text-white text-white/70' : 'hover:text-foreground text-muted-foreground';
 
   return (
-    <div className="flex items-center gap-1.5">
+    <div className="flex shrink-0 items-center gap-1 sm:gap-1.5">
       <div
         className={cn(
-          'inline-flex items-center rounded-md border p-0.5 text-xs',
+          'inline-flex items-center rounded-md border p-0.5 text-[11px] sm:text-xs',
           pillContainer
         )}
         role="group"
@@ -63,7 +63,7 @@ export function LocaleCurrencySwitcher({
 
       <div
         className={cn(
-          'inline-flex items-center rounded-md border p-0.5 text-xs',
+          'inline-flex items-center rounded-md border p-0.5 text-[11px] sm:text-xs',
           pillContainer
         )}
         role="group"
@@ -72,22 +72,26 @@ export function LocaleCurrencySwitcher({
         <button
           type="button"
           onClick={() => setCurrency('USD')}
+          aria-label="USD"
           className={cn(
             'rounded px-1.5 py-0.5 transition-colors cursor-pointer',
             activeCurrency === 'USD' ? activeClass : idleClass
           )}
         >
-          $ USD
+          <span>$</span>
+          <span className="hidden sm:inline"> USD</span>
         </button>
         <button
           type="button"
           onClick={() => setCurrency('KHR')}
+          aria-label="KHR"
           className={cn(
             'rounded px-1.5 py-0.5 transition-colors cursor-pointer',
             activeCurrency === 'KHR' ? activeClass : idleClass
           )}
         >
-          ៛ KHR
+          <span>៛</span>
+          <span className="hidden sm:inline"> KHR</span>
         </button>
       </div>
     </div>

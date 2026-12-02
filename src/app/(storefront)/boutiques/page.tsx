@@ -36,7 +36,7 @@ export default function BoutiquesPage() {
               key={vendor.id}
               className="overflow-hidden rounded-2xl border border-border bg-card shadow-xs transition-all hover:border-[#C2A061]/60"
             >
-              <div className="relative h-56 w-full bg-[#171615]">
+              <div className="relative h-56 w-full bg-[#3B241B]">
                 <Image
                   src={vendor.bannerImage}
                   alt={vendor.shopName}
@@ -46,7 +46,7 @@ export default function BoutiquesPage() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
                 <div className="absolute top-4 left-4">
-                  <Badge className="border-none bg-[#C2A061] text-[#171615]">
+                  <Badge className="border-none bg-[#C2A061] text-[#3B241B]">
                     <Award className="mr-1 size-3" />
                     Verified Boutique
                   </Badge>
@@ -80,7 +80,7 @@ export default function BoutiquesPage() {
                     {vendor.ratingAverage.toFixed(1)} ({vendor.ratingCount})
                   </span>
                   <Button
-                    className="bg-[#171615] text-[#FAF7F2]"
+                    className="bg-[#3B241B] text-[#FAF7F2]"
                     render={<Link href={`/vendors/${vendor.slug}`} />}
                   >
                     {t('home.visitBoutique')}

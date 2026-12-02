@@ -69,7 +69,7 @@ export default function AdminOverviewPage() {
         <div className="flex flex-wrap gap-2">
           {metrics.pendingApplications > 0 && (
             <Button
-              className="bg-[#C2A061] text-[#171615] hover:bg-[#D2B275]"
+              className="bg-[#C2A061] text-[#3B241B] hover:bg-[#D2B275]"
               render={<Link href="/admin/applications" />}
             >
               Review {metrics.pendingApplications} Seller Application(s)
@@ -140,7 +140,7 @@ export default function AdminOverviewPage() {
                   onClick={() => setTimeframe(tf)}
                   className={`rounded px-2.5 py-1 font-medium transition-colors cursor-pointer ${
                     timeframe === tf
-                      ? 'bg-[#171615] text-[#FAF7F2]'
+                      ? 'bg-[#3B241B] text-[#FAF7F2]'
                       : 'text-muted-foreground hover:text-foreground'
                   }`}
                 >
@@ -167,7 +167,7 @@ export default function AdminOverviewPage() {
                     type="monotone"
                     dataKey="gmvUsd"
                     name="GMV ($)"
-                    stroke="#171615"
+                    stroke="#3B241B"
                     strokeWidth={2}
                     fill="url(#adminGmv)"
                   />

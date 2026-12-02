@@ -52,7 +52,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             className="bg-card p-10 shadow-sm"
             action={
               <div className="flex flex-wrap justify-center gap-3">
-                <Button className="bg-[#171615] text-[#FAF7F2]" render={<Link href="/login" />}>
+                <Button className="bg-[#3B241B] text-[#FAF7F2]" render={<Link href="/login" />}>
                   {t('nav.signIn')}
                 </Button>
                 <Button variant="outline" render={<Link href="/" />}>
@@ -99,7 +99,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   ];
 
   const banner = (
-    <div className="flex items-center justify-center gap-2 bg-[#1D1B19] px-4 py-1.5 text-[11px] text-[#E6C992]">
+    <div className="flex items-center justify-center gap-2 bg-[#3B241B] px-4 py-1.5 text-[11px] text-[#E6C992]">
       <ShieldCheck className="size-3.5 shrink-0 text-[#C2A061]" />
       <span>{t('admin.prototypeBanner')}</span>
     </div>

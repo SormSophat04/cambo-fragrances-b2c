@@ -174,7 +174,7 @@ export default function AdminCommissionsPage() {
           <Button
             type="submit"
             disabled={updateCommission.isPending}
-            className="bg-[#171615] text-[#FAF7F2]"
+            className="bg-[#3B241B] text-[#FAF7F2]"
           >
             {t('common.save')}
           </Button>

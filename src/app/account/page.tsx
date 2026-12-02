@@ -1,12 +1,13 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm, useWatch } from 'react-hook-form';
 import { z } from 'zod';
-import { MapPin, Pencil } from 'lucide-react';
+import { Camera, MapPin, Pencil, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
+import { UserAvatar } from '@/components/shared/user-avatar';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -19,7 +20,12 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Separator } from '@/components/ui/separator';
-import { useCurrentUser, useUpdateProfileMutation } from '@/hooks/use-scentora-queries';
+import {
+  useCurrentUser,
+  useUpdateAvatarMutation,
+  useUpdateProfileMutation,
+} from '@/hooks/use-scentora-queries';
+import { processAvatarFile } from '@/lib/image-upload';
 import { CAMBODIA_PROVINCES, type Currency, type Locale } from '@/types/domain';
 
 const profileSchema = z.object({
@@ -38,6 +44,9 @@ export default function AccountProfilePage() {
   const t = useTranslations();
   const { data: user } = useCurrentUser();
   const updateProfile = useUpdateProfileMutation();
+  const updateAvatar = useUpdateAvatarMutation();
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const [processingPhoto, setProcessingPhoto] = useState(false);
   const [editingLocationOverride, setEditingLocationOverride] = useState<boolean | null>(null);
 
   const form = useForm<ProfileFormValues>({
@@ -105,6 +114,33 @@ export default function AccountProfilePage() {
     );
   };
 
+  const handleAvatarFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+
+    setProcessingPhoto(true);
+    try {
+      const dataUrl = await processAvatarFile(file);
+      updateAvatar.mutate(dataUrl, {
+        onSuccess: () => toast.success(t('account.photoUpdated')),
+        onError: () => toast.error(t('account.photoInvalid')),
+      });
+    } catch (err) {
+      const code = err instanceof Error ? err.message : '';
+      toast.error(code === 'FILE_TOO_LARGE' ? t('account.photoTooLarge') : t('account.photoInvalid'));
+    } finally {
+      setProcessingPhoto(false);
+    }
+  };
+
+  const handleRemoveAvatar = () => {
+    updateAvatar.mutate(null, {
+      onSuccess: () => toast.success(t('account.photoRemoved')),
+      onError: () => toast.error('Unable to remove profile photo'),
+    });
+  };
+
   return (
     <div className="space-y-6 rounded-xl border border-border bg-card p-6 sm:p-8">
       <div>
@@ -113,6 +149,71 @@ export default function AccountProfilePage() {
       </div>
 
       <Separator />
+
+      {/* Profile Photo Uploader */}
+      {user && (
+        <div className="flex flex-col items-start gap-4 rounded-xl border border-border/80 bg-[#FAF7F2] p-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-4">
+            <button
+              type="button"
+              onClick={() => fileInputRef.current?.click()}
+              disabled={processingPhoto || updateAvatar.isPending}
+              aria-label={t('account.uploadPhoto')}
+              className="group relative shrink-0 rounded-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C2A061]"
+            >
+              <UserAvatar
+                fullName={user.fullName}
+                initials={user.avatarInitials}
+                avatarUrl={user.avatarUrl}
+                size="xl"
+                className="ring-2 ring-[#C2A061]/50 transition-opacity group-hover:opacity-90"
+              />
+              <span className="absolute right-0 bottom-0 flex size-7 items-center justify-center rounded-full border-2 border-[#FAF7F2] bg-[#3B241B] text-[#C2A061] shadow-sm transition-transform group-hover:scale-105">
+                <Camera className="size-3.5" />
+              </span>
+            </button>
+
+            <div className="min-w-0 space-y-1">
+              <p className="text-sm font-semibold text-foreground">{t('account.profilePhoto')}</p>
+              <p className="text-xs text-muted-foreground">{t('account.profilePhotoHint')}</p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="image/png,image/jpeg,image/webp"
+              onChange={handleAvatarFileChange}
+              className="hidden"
+            />
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              disabled={processingPhoto || updateAvatar.isPending}
+              onClick={() => fileInputRef.current?.click()}
+              className="border-[#C2A061]/60 bg-card text-xs hover:border-[#3B241B] hover:bg-[#3B241B] hover:text-[#FAF7F2]"
+            >
+              <Camera className="size-3.5" />
+              {t('account.uploadPhoto')}
+            </Button>
+            {user.avatarUrl && (
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                disabled={processingPhoto || updateAvatar.isPending}
+                onClick={handleRemoveAvatar}
+                className="text-xs text-muted-foreground hover:text-destructive"
+              >
+                <Trash2 className="size-3.5" />
+                {t('account.removePhoto')}
+              </Button>
+            )}
+          </div>
+        </div>
+      )}
 
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -166,7 +267,7 @@ export default function AccountProfilePage() {
               variant="outline"
               size="sm"
               onClick={() => setEditingLocationOverride(true)}
-              className="gap-1.5 border-[#C2A061]/50 text-xs hover:border-[#171615] hover:bg-[#171615] hover:text-[#FAF7F2]"
+              className="gap-1.5 border-[#C2A061]/50 text-xs hover:border-[#3B241B] hover:bg-[#3B241B] hover:text-[#FAF7F2]"
             >
               <Pencil className="size-3.5" />
               {t('checkout.changeLocation')}
@@ -250,7 +351,7 @@ export default function AccountProfilePage() {
           <Button
             type="submit"
             disabled={updateProfile.isPending}
-            className="bg-[#171615] text-[#FAF7F2] hover:bg-[#2C2926]"
+            className="bg-[#3B241B] text-[#FAF7F2] hover:bg-[#523428]"
           >
             {t('common.save')}
           </Button>

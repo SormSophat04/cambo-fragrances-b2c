@@ -1,25 +1,18 @@
 import type { Metadata } from 'next';
-import { Cormorant_Garamond, Noto_Sans_Khmer, Plus_Jakarta_Sans } from 'next/font/google';
+import { Fira_Sans, Koh_Santepheap } from 'next/font/google';
 import { AppProviders } from '@/components/providers/app-providers';
 import './globals.css';
 
-const cormorant = Cormorant_Garamond({
+const firaSans = Fira_Sans({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-cormorant',
+  weight: ['300', '400', '500', '600', '700'],
+  variable: '--font-fira-sans',
   display: 'swap',
 });
 
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-jakarta',
-  display: 'swap',
-});
-
-const notoKhmer = Noto_Sans_Khmer({
+const kohSantepheap = Koh_Santepheap({
   subsets: ['khmer'],
-  weight: ['400', '500', '600', '700'],
+  weight: ['300', '400', '700', '900'],
   variable: '--font-khmer',
   display: 'swap',
 });
@@ -35,7 +28,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${cormorant.variable} ${jakarta.variable} ${notoKhmer.variable} h-full`}
+      className={`${firaSans.variable} ${kohSantepheap.variable} h-full`}
       suppressHydrationWarning
     >
       <body

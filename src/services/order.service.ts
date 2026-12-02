@@ -91,7 +91,7 @@ export const orderService = {
               brandName: brand?.name ?? 'Scentora',
               sizeMl: variant.sizeMl,
               sku: variant.sku,
-              image: product.images[0] ?? '/images/perfumes/oud-noir.jpg',
+              image: product.images[0] ?? '/images/perfumes/lv-ombre-nomade-front.jpg',
               unitPriceUsd: variant.priceUsd,
               quantity: ci.quantity,
               lineTotalUsd: Number((variant.priceUsd * ci.quantity).toFixed(2)),

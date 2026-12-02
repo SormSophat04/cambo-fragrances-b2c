@@ -113,7 +113,7 @@ export default function CartPage() {
           title={t('cart.emptyTitle')}
           description={t('cart.emptyDesc')}
           action={
-            <Button className="bg-[#171615] text-[#FAF7F2]" render={<Link href="/catalog" />}>
+            <Button className="bg-[#3B241B] text-[#FAF7F2]" render={<Link href="/catalog" />}>
               {t('cart.continueShopping')}
             </Button>
           }
@@ -147,13 +147,13 @@ export default function CartPage() {
             >
               <Link
                 href={`/products/${product.slug}`}
-                className="relative h-28 w-24 shrink-0 overflow-hidden rounded-lg bg-[#171615]"
+                className="relative h-28 w-24 shrink-0 overflow-hidden rounded-lg border border-border/60 bg-white"
               >
                 <Image
-                  src={product.images[0] ?? '/images/perfumes/oud-noir.jpg'}
+                  src={product.images[0] ?? '/images/perfumes/lv-ombre-nomade-front.jpg'}
                   alt={product.name}
                   fill
-                  className="object-cover"
+                  className="object-contain p-1.5"
                   sizes="96px"
                 />
               </Link>
@@ -299,7 +299,7 @@ export default function CartPage() {
 
             <Button
               size="lg"
-              className="h-11 w-full bg-[#171615] text-sm font-semibold text-[#FAF7F2] hover:bg-[#2C2926]"
+              className="h-11 w-full bg-[#3B241B] text-sm font-semibold text-[#FAF7F2] hover:bg-[#523428]"
               render={<Link href="/checkout" />}
             >
               {t('cart.proceedCheckout')}

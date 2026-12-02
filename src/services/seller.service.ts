@@ -385,7 +385,7 @@ export const sellerService = {
           product.topNotes = input.topNotes;
           product.heartNotes = input.heartNotes;
           product.baseNotes = input.baseNotes;
-          product.images = input.images.length > 0 ? input.images : ['/images/perfumes/oud-noir.jpg'];
+          product.images = input.images.length > 0 ? input.images : ['/images/perfumes/lv-ombre-nomade-front.jpg'];
           product.isPublished = input.isPublished;
           product.updatedAt = nowIso;
 
@@ -439,7 +439,7 @@ export const sellerService = {
           topNotes: input.topNotes,
           heartNotes: input.heartNotes,
           baseNotes: input.baseNotes,
-          images: input.images.length > 0 ? input.images : ['/images/perfumes/oud-noir.jpg'],
+          images: input.images.length > 0 ? input.images : ['/images/perfumes/lv-ombre-nomade-front.jpg'],
           moderationStatus: db.settings.autoApproveProducts ? 'APPROVED' : 'PENDING_REVIEW',
           isFeatured: false,
           isPublished: input.isPublished,

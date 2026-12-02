@@ -7,9 +7,9 @@ import { useTranslations } from 'next-intl';
 import { Heart, Lock, Package, ShieldCheck, Store, User as UserIcon } from 'lucide-react';
 import { EmptyState } from '@/components/shared/empty-state';
 import { StatusBadge } from '@/components/shared/status-badge';
+import { UserAvatar } from '@/components/shared/user-avatar';
 import { CartDrawer } from '@/components/storefront/cart-drawer';
 import { MobileBottomNav } from '@/components/storefront/mobile-bottom-nav';
-import { StorefrontFooter } from '@/components/storefront/storefront-footer';
 import { StorefrontHeader } from '@/components/storefront/storefront-header';
 import { Button } from '@/components/ui/button';
 import { useCurrentUser, useSellerAccessState } from '@/hooks/use-scentora-queries';
@@ -43,7 +43,7 @@ function AccountShellInner({ children }: { children: React.ReactNode }) {
           description={t('checkout.signInRequired')}
           action={
             <div className="flex gap-3">
-              <Button className="bg-[#171615] text-[#FAF7F2]" render={<Link href="/login" />}>
+              <Button className="bg-[#3B241B] text-[#FAF7F2]" render={<Link href="/login" />}>
                 {t('nav.signIn')}
               </Button>
               <Button variant="outline" render={<Link href="/register" />}>
@@ -57,9 +57,12 @@ function AccountShellInner({ children }: { children: React.ReactNode }) {
           <aside className="space-y-4 lg:col-span-3">
             <div className="rounded-xl border border-border bg-card p-5">
               <div className="flex items-center gap-3">
-                <div className="flex size-11 items-center justify-center rounded-full bg-[#171615] font-semibold text-[#C2A061]">
-                  {user.avatarInitials}
-                </div>
+                <UserAvatar
+                  fullName={user.fullName}
+                  initials={user.avatarInitials}
+                  avatarUrl={user.avatarUrl}
+                  size="lg"
+                />
                 <div className="min-w-0">
                   <p className="truncate font-medium text-foreground">{user.fullName}</p>
                   <p className="truncate text-xs text-muted-foreground">{user.email}</p>
@@ -78,7 +81,7 @@ function AccountShellInner({ children }: { children: React.ReactNode }) {
               {sellerAccess?.canAccessDashboard && (
                 <Button
                   size="sm"
-                  className="mt-3 w-full bg-[#171615] text-[#FAF7F2] hover:bg-[#2C2926]"
+                  className="mt-3 w-full bg-[#3B241B] text-[#FAF7F2] hover:bg-[#523428]"
                   render={<Link href="/seller" />}
                 >
                   <Store className="size-4 text-[#C2A061]" />
@@ -110,7 +113,7 @@ function AccountShellInner({ children }: { children: React.ReactNode }) {
                     className={cn(
                       'flex shrink-0 items-center gap-2.5 rounded-lg px-3.5 py-2.5 text-sm font-medium transition-colors',
                       active
-                        ? 'bg-[#171615] text-[#FAF7F2]'
+                        ? 'bg-[#3B241B] text-[#FAF7F2]'
                         : 'text-muted-foreground hover:bg-accent hover:text-foreground'
                     )}
                   >
@@ -136,7 +139,6 @@ export function AccountShell({ children }: { children: React.ReactNode }) {
       <Suspense fallback={<div className="mx-auto max-w-7xl px-4 py-12" />}>
         <AccountShellInner>{children}</AccountShellInner>
       </Suspense>
-      <StorefrontFooter />
       <MobileBottomNav />
       <CartDrawer />
     </div>

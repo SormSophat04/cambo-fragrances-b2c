@@ -106,7 +106,7 @@ export default function SellerInventoryPage() {
               onClick={() => setFilterMode(tab.id)}
               className={`rounded-md px-3 py-1.5 font-medium transition-colors cursor-pointer ${
                 filterMode === tab.id
-                  ? 'bg-[#171615] text-[#FAF7F2]'
+                  ? 'bg-[#3B241B] text-[#FAF7F2]'
                   : 'text-muted-foreground hover:text-foreground'
               }`}
             >
@@ -288,7 +288,7 @@ export default function SellerInventoryPage() {
                 <Button type="button" variant="outline" onClick={() => setCustomTarget(null)}>
                   {t('common.cancel')}
                 </Button>
-                <Button type="submit" className="bg-[#171615] text-[#FAF7F2]">
+                <Button type="submit" className="bg-[#3B241B] text-[#FAF7F2]">
                   {t('common.confirm')}
                 </Button>
               </DialogFooter>

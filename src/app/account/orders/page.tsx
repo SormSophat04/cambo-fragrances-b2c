@@ -43,7 +43,7 @@ export default function AccountOrdersPage() {
           icon={<Package className="size-6" />}
           title={t('account.ordersEmpty')}
           action={
-            <Button className="bg-[#171615] text-[#FAF7F2]" render={<Link href="/catalog" />}>
+            <Button className="bg-[#3B241B] text-[#FAF7F2]" render={<Link href="/catalog" />}>
               {t('cart.continueShopping')}
             </Button>
           }
@@ -75,8 +75,8 @@ export default function AccountOrdersPage() {
                 {order.items.map((item) => (
                   <div key={item.id} className="flex items-center justify-between gap-3">
                     <div className="flex items-center gap-3">
-                      <div className="relative h-14 w-12 overflow-hidden rounded-md bg-[#171615]">
-                        <Image src={item.image} alt={item.productName} fill className="object-cover" sizes="48px" />
+                      <div className="relative h-14 w-12 overflow-hidden rounded-md border border-border/60 bg-white">
+                        <Image src={item.image} alt={item.productName} fill className="object-contain p-1" sizes="48px" />
                       </div>
                       <div>
                         <p className="text-sm font-medium">{item.productName}</p>

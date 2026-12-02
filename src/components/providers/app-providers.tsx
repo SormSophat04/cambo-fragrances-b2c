@@ -57,9 +57,9 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
             toastOptions={{
               classNames: {
                 toast:
-                  'bg-[#171615] text-[#FAF7F2] border border-[#C2A061]/30 shadow-xl rounded-lg',
-                description: 'text-[#D6CEC2]',
-                actionButton: 'bg-[#C2A061] text-[#171615]',
+                  'bg-[#3B241B] text-[#FAF7F2] border border-[#C2A061]/30 shadow-xl rounded-lg',
+                description: 'text-[#D8CFC2]',
+                actionButton: 'bg-[#C2A061] text-[#3B241B]',
               },
             }}
           />

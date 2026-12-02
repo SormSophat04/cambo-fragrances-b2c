@@ -73,22 +73,21 @@ export function ProductCard({ product }: { product: ProductWithRelations }) {
   };
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-xl border border-border/80 bg-card transition-all duration-300 hover:border-[#C2A061]/60 hover:shadow-[0_12px_36px_-16px_rgba(23,22,21,0.18)]">
+    <article className="group flex flex-col overflow-hidden rounded-xl border border-border/80 bg-card transition-all duration-300 hover:border-[#C2A061]/60 hover:shadow-[0_12px_36px_-16px_rgba(59,36,27,0.18)]">
       <Link
         href={`/products/${product.slug}`}
-        className="relative aspect-[3/4] w-full overflow-hidden bg-[#171615]"
+        className="relative aspect-[3/4] w-full overflow-hidden border-b border-border/60 bg-white"
       >
         <Image
-          src={product.images[0] ?? '/images/perfumes/oud-noir.jpg'}
+          src={product.images[0] ?? '/images/perfumes/lv-ombre-nomade-front.jpg'}
           alt={product.name}
           fill
-          className="object-cover transition-transform duration-700 group-hover:scale-105"
+          className="object-contain p-4 pt-9 pb-10 transition-transform duration-500 group-hover:scale-105 sm:p-5 sm:pt-10 sm:pb-11"
           sizes="(max-width: 1024px) 50vw, 33vw"
         />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/15" />
 
         <div className="absolute top-2 left-2 flex flex-wrap gap-1 sm:top-3 sm:left-3 sm:gap-1.5">
-          <Badge className="border-none bg-[#171615]/85 px-1.5 py-0.5 text-[9px] tracking-widest text-[#E8DFD1] backdrop-blur-sm sm:px-2 sm:text-[10px]">
+          <Badge className="border-none bg-[#3B241B]/90 px-1.5 py-0.5 text-[9px] tracking-widest text-[#E8DFD1] backdrop-blur-sm sm:px-2 sm:text-[10px]">
             {product.concentration}
           </Badge>
           {product.totalStock <= 0 && (
@@ -103,8 +102,8 @@ export function ProductCard({ product }: { product: ProductWithRelations }) {
           onClick={handleToggleWishlist}
           aria-label={isWishlisted ? t('product.removeFromWishlist') : t('product.addToWishlist')}
           className={cn(
-            'absolute top-2 right-2 flex size-7 items-center justify-center rounded-full bg-white/90 text-[#171615] shadow-sm backdrop-blur-sm transition-transform hover:scale-105 cursor-pointer sm:top-3 sm:right-3 sm:size-8',
-            isWishlisted && 'bg-[#C2A061] text-[#171615]'
+            'absolute top-2 right-2 flex size-7 items-center justify-center rounded-full border border-border/70 bg-white/95 text-[#3B241B] shadow-xs backdrop-blur-sm transition-transform hover:scale-105 cursor-pointer sm:top-3 sm:right-3 sm:size-8',
+            isWishlisted && 'border-[#C2A061] bg-[#C2A061] text-[#3B241B]'
           )}
         >
           <Heart className={cn('size-3.5 sm:size-4', isWishlisted && 'fill-current')} />
@@ -117,7 +116,7 @@ export function ProductCard({ product }: { product: ProductWithRelations }) {
               <span
                 key={v.id}
                 className={cn(
-                  'rounded bg-black/65 px-1 py-0.5 text-[9px] font-medium text-[#FAF7F2] backdrop-blur-xs sm:px-1.5 sm:text-[10px]',
+                  'rounded bg-[#3B241B]/85 px-1 py-0.5 text-[9px] font-medium text-[#FAF7F2] backdrop-blur-xs sm:px-1.5 sm:text-[10px]',
                   v.stock === 0 && 'opacity-45 line-through'
                 )}
               >
@@ -126,7 +125,7 @@ export function ProductCard({ product }: { product: ProductWithRelations }) {
             ))}
           </div>
           {product.ratingAverage > 0 && (
-            <span className="inline-flex shrink-0 items-center gap-0.5 rounded bg-black/65 px-1 py-0.5 text-[10px] font-medium text-[#F5D99B] backdrop-blur-xs sm:gap-1 sm:px-1.5 sm:text-[11px]">
+            <span className="inline-flex shrink-0 items-center gap-0.5 rounded bg-[#3B241B]/85 px-1 py-0.5 text-[10px] font-medium text-[#F5D99B] backdrop-blur-xs sm:gap-1 sm:px-1.5 sm:text-[11px]">
               <Star className="size-2.5 fill-current sm:size-3" />
               {product.ratingAverage.toFixed(1)}
             </span>
@@ -172,7 +171,7 @@ export function ProductCard({ product }: { product: ProductWithRelations }) {
             variant="outline"
             disabled={!preferredVariant || preferredVariant.stock <= 0}
             onClick={handleQuickAdd}
-            className="h-8 w-full min-w-0 border-[#171615]/25 bg-background px-2.5 text-[11px] font-medium text-[#171615] hover:border-[#171615] hover:bg-[#171615] hover:text-[#FAF7F2] sm:h-9 sm:px-3 sm:text-xs"
+            className="h-8 w-full min-w-0 border-[#3B241B]/25 bg-background px-2.5 text-[11px] font-medium text-[#3B241B] hover:border-[#3B241B] hover:bg-[#3B241B] hover:text-[#FAF7F2] sm:h-9 sm:px-3 sm:text-xs"
           >
             <ShoppingBag className="size-3.5 shrink-0" />
             <span className="truncate">

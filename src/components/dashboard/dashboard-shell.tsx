@@ -6,6 +6,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { ArrowLeft, LayoutGrid, LogOut, type LucideIcon } from 'lucide-react';
 import { LocaleCurrencySwitcher } from '@/components/shared/locale-currency-switcher';
+import { UserAvatar } from '@/components/shared/user-avatar';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
@@ -57,12 +58,12 @@ function DashboardSidebarNav({
             className={cn(
               'flex items-center justify-between gap-2.5 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors',
               active
-                ? 'bg-[#C2A061] text-[#141312] font-semibold'
+                ? 'bg-[#C2A061] text-[#2F1C15] font-semibold'
                 : 'text-[#CFC6B8] hover:bg-white/8 hover:text-[#FAF7F2]'
             )}
           >
             <span className="flex items-center gap-2.5 truncate">
-              <Icon className={cn('size-4 shrink-0', active ? 'text-[#141312]' : 'text-[#C2A061]')} />
+              <Icon className={cn('size-4 shrink-0', active ? 'text-[#2F1C15]' : 'text-[#C2A061]')} />
               <span className="truncate">{item.label}</span>
             </span>
             {typeof item.badge === 'number' && item.badge > 0 && (
@@ -70,7 +71,7 @@ function DashboardSidebarNav({
                 className={cn(
                   'h-5 min-w-5 justify-center px-1.5 text-[10px]',
                   active
-                    ? 'bg-[#141312] text-[#E6C992]'
+                    ? 'bg-[#2F1C15] text-[#E6C992]'
                     : 'bg-[#C2A061]/20 text-[#E6C992]'
                 )}
               >
@@ -102,7 +103,7 @@ function DashboardMobileBottomBar({
   return (
     <nav
       aria-label="Mobile dashboard navigation"
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-[#2C2926] bg-[#141312]/95 pb-[env(safe-area-inset-bottom)] text-[#CFC6B8] shadow-[0_-6px_24px_-12px_rgba(0,0,0,0.45)] backdrop-blur-lg lg:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-[#523428] bg-[#2F1C15]/95 pb-[env(safe-area-inset-bottom)] text-[#CFC6B8] shadow-[0_-6px_24px_-12px_rgba(0,0,0,0.45)] backdrop-blur-lg lg:hidden"
     >
       <div className="mx-auto flex h-16 max-w-lg items-stretch">
         {primaryTabs.map((item) => {
@@ -126,7 +127,7 @@ function DashboardMobileBottomBar({
               <span className="relative">
                 <Icon className={cn('size-5', active && 'text-[#C2A061]')} />
                 {typeof item.badge === 'number' && item.badge > 0 && (
-                  <span className="absolute -top-1.5 -right-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#C2A061] px-1 text-[9px] font-semibold text-[#141312]">
+                  <span className="absolute -top-1.5 -right-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#C2A061] px-1 text-[9px] font-semibold text-[#2F1C15]">
                     {item.badge}
                   </span>
                 )}
@@ -154,7 +155,7 @@ function DashboardMobileBottomBar({
             <span className="relative">
               <LayoutGrid className={cn('size-5', overflowActive && 'text-[#C2A061]')} />
               {overflowBadgeTotal > 0 && (
-                <span className="absolute -top-1.5 -right-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#C2A061] px-1 text-[9px] font-semibold text-[#141312]">
+                <span className="absolute -top-1.5 -right-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#C2A061] px-1 text-[9px] font-semibold text-[#2F1C15]">
                   {overflowBadgeTotal}
                 </span>
               )}
@@ -187,7 +188,7 @@ export function DashboardShell({
   };
 
   const sidebarContent = (onNavigate?: () => void) => (
-    <div className="flex h-full flex-col bg-[#141312] text-[#FAF7F2]">
+    <div className="flex h-full flex-col bg-[#2F1C15] text-[#FAF7F2]">
       <div className="border-b border-white/10 px-5 py-5">
         <Link href="/" className="font-display text-xl font-semibold tracking-[0.24em]">
           SCENTORA
@@ -222,9 +223,17 @@ export function DashboardShell({
         </Link>
         {user && (
           <div className="flex items-center justify-between gap-2 rounded-lg bg-white/5 px-3 py-2">
-            <div className="min-w-0">
-              <p className="truncate text-xs font-medium text-[#FAF7F2]">{user.fullName}</p>
-              <p className="truncate text-[10px] text-[#9C9386]">{user.email}</p>
+            <div className="flex min-w-0 items-center gap-2.5">
+              <UserAvatar
+                fullName={user.fullName}
+                initials={user.avatarInitials}
+                avatarUrl={user.avatarUrl}
+                size="md"
+              />
+              <div className="min-w-0">
+                <p className="truncate text-xs font-medium text-[#FAF7F2]">{user.fullName}</p>
+                <p className="truncate text-[10px] text-[#9C9386]">{user.email}</p>
+              </div>
             </div>
             <button
               type="button"
@@ -243,7 +252,7 @@ export function DashboardShell({
   return (
     <div className="flex min-h-screen bg-[#FAF7F2]">
       {/* Desktop Fixed Sidebar */}
-      <aside className="hidden w-64 shrink-0 border-r border-[#262320] lg:sticky lg:top-0 lg:block lg:h-screen">
+      <aside className="hidden w-64 shrink-0 border-r border-[#4E3125] lg:sticky lg:top-0 lg:block lg:h-screen">
         {sidebarContent()}
       </aside>
 
@@ -255,7 +264,7 @@ export function DashboardShell({
           <div className="flex min-w-0 items-center gap-2.5">
             <Link
               href="/"
-              className="font-display text-lg font-semibold tracking-[0.2em] text-[#171615] lg:hidden"
+              className="font-display text-lg font-semibold tracking-[0.2em] text-[#3B241B] lg:hidden"
             >
               SCENTORA
             </Link>
@@ -289,7 +298,7 @@ export function DashboardShell({
       <Sheet open={moreOpen} onOpenChange={setMoreOpen}>
         <SheetContent
           side="bottom"
-          className="max-h-[82vh] rounded-t-2xl border-t-[#2C2926] bg-[#141312] p-0 text-[#FAF7F2]"
+          className="max-h-[82vh] rounded-t-2xl border-t-[#523428] bg-[#2F1C15] p-0 text-[#FAF7F2]"
         >
           <SheetHeader className="sr-only">
             <SheetTitle>{portalLabel}</SheetTitle>

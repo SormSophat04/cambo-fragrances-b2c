@@ -168,7 +168,7 @@ function CatalogContent() {
               onClick={() => setSizeMl(sz)}
               className={`rounded-md border px-2 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                 sizeMl === sz
-                  ? 'border-[#171615] bg-[#171615] text-[#FAF7F2]'
+                  ? 'border-[#3B241B] bg-[#3B241B] text-[#FAF7F2]'
                   : 'border-border bg-background hover:bg-accent'
               }`}
             >
@@ -188,7 +188,7 @@ function CatalogContent() {
               onClick={() => setGender(g)}
               className={`rounded-md border px-2 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                 gender === g
-                  ? 'border-[#171615] bg-[#171615] text-[#FAF7F2]'
+                  ? 'border-[#3B241B] bg-[#3B241B] text-[#FAF7F2]'
                   : 'border-border bg-background hover:bg-accent'
               }`}
             >
@@ -370,7 +370,7 @@ function CatalogContent() {
               title={t('catalog.emptyTitle')}
               description={t('catalog.emptyDesc')}
               action={
-                <Button onClick={resetFilters} className="bg-[#171615] text-[#FAF7F2]">
+                <Button onClick={resetFilters} className="bg-[#3B241B] text-[#FAF7F2]">
                   {t('catalog.clearFilters')}
                 </Button>
               }

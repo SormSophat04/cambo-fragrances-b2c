@@ -142,6 +142,20 @@ export function useUpdateDefaultAddressMutation() {
   });
 }
 
+export function useUpdateAvatarMutation() {
+  const qc = useQueryClient();
+  const userId = useAppStore((s) => s.currentUserId);
+  return useMutation({
+    mutationFn: (avatarUrl: string | null) => {
+      if (!userId) throw new Error('UNAUTHENTICATED');
+      return authService.updateAvatar(userId, avatarUrl);
+    },
+    onSuccess: (user) => {
+      qc.invalidateQueries({ queryKey: queryKeys.currentUser(user.id) });
+    },
+  });
+}
+
 export function useToggleWishlistMutation() {
   const qc = useQueryClient();
   const userId = useAppStore((s) => s.currentUserId);

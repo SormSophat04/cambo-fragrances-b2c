@@ -7,11 +7,12 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-jakarta), var(--font-khmer), system-ui, sans-serif;
-  --font-heading: var(--font-cormorant), var(--font-khmer), Georgia, serif;
-  --font-serif: var(--font-cormorant), var(--font-khmer), Georgia, serif;
+  --font-sans: var(--font-fira-sans), var(--font-khmer), system-ui, sans-serif;
+  --font-heading: var(--font-fira-sans), var(--font-khmer), system-ui, sans-serif;
+  --font-serif: var(--font-fira-sans), var(--font-khmer), Georgia, serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 
+  --color-brown: var(--brown);
   --color-gold: var(--gold);
   --color-gold-foreground: var(--gold-foreground);
   --color-gold-muted: var(--gold-muted);
@@ -58,46 +59,47 @@
 }
 
 :root {
+  --brown: #3B241B;
   --ivory: #FAF7F2;
-  --charcoal: #171615;
+  --charcoal: #3B241B;
   --gold: #C2A061;
-  --gold-foreground: #171615;
+  --gold-foreground: #3B241B;
   --gold-muted: #F3ECE0;
 
   --background: #FAF7F2;
-  --foreground: #171615;
+  --foreground: #3B241B;
   --card: #FFFFFF;
-  --card-foreground: #171615;
+  --card-foreground: #3B241B;
   --popover: #FFFFFF;
-  --popover-foreground: #171615;
-  --primary: #171615;
+  --popover-foreground: #3B241B;
+  --primary: #3B241B;
   --primary-foreground: #FAF7F2;
   --secondary: #F2ECE1;
-  --secondary-foreground: #1E1C1A;
+  --secondary-foreground: #3B241B;
   --muted: #F3EFE8;
   --muted-foreground: #6C665E;
   --accent: #F4ECDF;
-  --accent-foreground: #171615;
+  --accent-foreground: #3B241B;
   --destructive: #B43B3B;
   --border: #E6DFD3;
   --input: #DDD4C6;
   --ring: #C2A061;
 
   --chart-1: #C2A061;
-  --chart-2: #24211E;
+  --chart-2: #4E3125;
   --chart-3: #8C7352;
   --chart-4: #B79F7D;
-  --chart-5: #595249;
+  --chart-5: #6E4B3B;
 
   --radius: 0.5rem;
 
-  --sidebar: #161514;
+  --sidebar: #2F1C15;
   --sidebar-foreground: #F5F0E7;
   --sidebar-primary: #C2A061;
-  --sidebar-primary-foreground: #161514;
-  --sidebar-accent: #242220;
+  --sidebar-primary-foreground: #2F1C15;
+  --sidebar-accent: #4A2E23;
   --sidebar-accent-foreground: #FAF7F2;
-  --sidebar-border: #2C2926;
+  --sidebar-border: #523428;
   --sidebar-ring: #C2A061;
 }
 
@@ -114,7 +116,7 @@
 }
 
 .font-display {
-  font-family: var(--font-cormorant), var(--font-khmer), Georgia, serif;
+  font-family: var(--font-fira-sans), var(--font-khmer), system-ui, sans-serif;
 }
 
 .luxury-grain {

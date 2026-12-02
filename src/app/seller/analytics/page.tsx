@@ -31,7 +31,7 @@ import {
 import { useCategories, useSellerAnalytics } from '@/hooks/use-scentora-queries';
 import type { AnalyticsTimeframe } from '@/services/seller.service';
 
-const PIE_COLORS = ['#171615', '#C2A061', '#8C7352'];
+const PIE_COLORS = ['#3B241B', '#C2A061', '#8C7352'];
 
 export default function SellerAnalyticsPage() {
   const t = useTranslations();
@@ -85,7 +85,7 @@ export default function SellerAnalyticsPage() {
                 onClick={() => setTimeframe(tf.id)}
                 className={`rounded px-2.5 py-1 font-medium transition-colors cursor-pointer ${
                   timeframe === tf.id
-                    ? 'bg-[#171615] text-[#FAF7F2]'
+                    ? 'bg-[#3B241B] text-[#FAF7F2]'
                     : 'text-muted-foreground hover:text-foreground'
                 }`}
               >
@@ -147,7 +147,7 @@ export default function SellerAnalyticsPage() {
                   type="monotone"
                   dataKey="grossUsd"
                   name="Gross Revenue ($)"
-                  stroke="#171615"
+                  stroke="#3B241B"
                   strokeWidth={2}
                   fill="url(#sellerGross)"
                 />
@@ -187,10 +187,10 @@ export default function SellerAnalyticsPage() {
                     type="category"
                     dataKey="name"
                     width={140}
-                    tick={{ fontSize: 11, fill: '#171615' }}
+                    tick={{ fontSize: 11, fill: '#3B241B' }}
                   />
                   <Tooltip />
-                  <Bar dataKey="revenueUsd" name="Revenue ($)" fill="#171615" radius={[0, 4, 4, 0]} />
+                  <Bar dataKey="revenueUsd" name="Revenue ($)" fill="#3B241B" radius={[0, 4, 4, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             ) : (

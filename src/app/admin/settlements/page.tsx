@@ -86,7 +86,7 @@ export default function AdminSettlementsPage() {
                     <Button
                       size="sm"
                       disabled={row.orderCount === 0 || generateMutation.isPending}
-                      className="bg-[#171615] text-[#FAF7F2]"
+                      className="bg-[#3B241B] text-[#FAF7F2]"
                       onClick={() =>
                         generateMutation.mutate(row.vendor.id, {
                           onSuccess: (stl) =>

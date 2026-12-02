@@ -10,7 +10,7 @@ export function StorefrontFooter() {
   const { data: settings } = usePlatformSettings();
 
   return (
-    <footer className="mt-auto border-t border-[#2C2926] bg-[#141312] text-[#E6DDD0]">
+    <footer className="mt-auto border-t border-[#523428] bg-[#2F1C15] text-[#E6DFD3]">
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 lg:grid-cols-4 lg:px-8">
         <div className="space-y-4">
           <div className="font-display text-2xl font-semibold tracking-[0.26em] text-[#FAF7F2]">
@@ -120,7 +120,7 @@ export function StorefrontFooter() {
         </div>
       </div>
 
-      <div className="border-t border-[#262320]">
+      <div className="border-t border-[#4E3125]">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-5 text-xs text-[#8E8579] sm:flex-row sm:px-6 lg:px-8">
           <p>© 2026 SCENTORA Cambodia. {t('home.footerRights')}</p>
           <p>1 USD ≈ {(settings?.usdToKhrRate ?? 4100).toLocaleString()} KHR · EN / ខ្មែរ</p>

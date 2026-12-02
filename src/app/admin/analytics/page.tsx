@@ -93,7 +93,7 @@ export default function AdminAnalyticsPage() {
                 onClick={() => setTimeframe(tf)}
                 className={`rounded px-2.5 py-1 font-medium transition-colors cursor-pointer ${
                   timeframe === tf
-                    ? 'bg-[#171615] text-[#FAF7F2]'
+                    ? 'bg-[#3B241B] text-[#FAF7F2]'
                     : 'text-muted-foreground hover:text-foreground'
                 }`}
               >
@@ -148,7 +148,7 @@ export default function AdminAnalyticsPage() {
                   type="monotone"
                   dataKey="gmvUsd"
                   name="GMV ($)"
-                  stroke="#171615"
+                  stroke="#3B241B"
                   strokeWidth={2}
                   fill="url(#adminBioFill)"
                 />
@@ -181,10 +181,10 @@ export default function AdminAnalyticsPage() {
             <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={240}>
               <BarChart data={data.byVendor}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#E6DFD3" />
-                <XAxis dataKey="vendorName" tick={{ fontSize: 11, fill: '#171615' }} />
+                <XAxis dataKey="vendorName" tick={{ fontSize: 11, fill: '#3B241B' }} />
                 <YAxis tick={{ fontSize: 11, fill: '#6C665E' }} />
                 <Tooltip />
-                <Bar dataKey="gmvUsd" name="GMV ($)" fill="#171615" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="gmvUsd" name="GMV ($)" fill="#3B241B" radius={[4, 4, 0, 0]} />
                 <Bar
                   dataKey="commissionUsd"
                   name="Commission ($)"
@@ -211,7 +211,7 @@ export default function AdminAnalyticsPage() {
                   type="category"
                   dataKey="categoryName"
                   width={130}
-                  tick={{ fontSize: 11, fill: '#171615' }}
+                  tick={{ fontSize: 11, fill: '#3B241B' }}
                 />
                 <Tooltip />
                 <Bar dataKey="revenueUsd" name="Revenue ($)" fill="#C2A061" radius={[0, 4, 4, 0]} />

@@ -3,9 +3,11 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
-import { ArrowRight, Award, Coins, MapPin, ShieldCheck, Sparkles, Star, Truck } from 'lucide-react';
+import { ArrowRight, Award, Coins, MapPin, ShieldCheck, Star, Truck } from 'lucide-react';
 import { ProductGridSkeleton } from '@/components/shared/loading-skeletons';
+import { HeroSlider } from '@/components/storefront/hero-slider';
 import { ProductCard } from '@/components/storefront/product-card';
+import { StorefrontFooter } from '@/components/storefront/storefront-footer';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {
@@ -28,66 +30,18 @@ export default function HomePage() {
   const { data: vendors = [] } = useActiveVendors();
 
   const categoryImages: Record<string, string> = {
-    'cat-oud': '/images/perfumes/oud-noir.jpg',
-    'cat-floral': '/images/perfumes/ivory-jasmine.jpg',
-    'cat-rose': '/images/perfumes/rose-velours.jpg',
-    'cat-citrus': '/images/perfumes/citrus-bergamot.jpg',
-    'cat-amber': '/images/perfumes/amber-santal.jpg',
-    'cat-vetiver': '/images/perfumes/vetiver-mist.jpg',
+    'cat-oud': '/images/perfumes/lv-ombre-nomade-front.jpg',
+    'cat-floral': '/images/perfumes/lv-matiere-noire.jpg',
+    'cat-rose': '/images/perfumes/lv-attrape-reves.webp',
+    'cat-citrus': '/images/perfumes/lv-imagination.jpg',
+    'cat-amber': '/images/perfumes/lv-limmensite.jpg',
+    'cat-vetiver': '/images/perfumes/lv-meteore.webp',
   };
 
   return (
     <div className="flex flex-col">
-      {/* Luxury Editorial Hero */}
-      <section className="relative overflow-hidden bg-[#141312] text-[#FAF7F2]">
-        <div className="absolute inset-0">
-          <Image
-            src="/images/banners/hero.jpg"
-            alt="Scentora Luxury Perfume Collection"
-            fill
-            loading="eager"
-            className="object-cover object-center opacity-55"
-            sizes="100vw"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#141312] via-[#141312]/80 to-[#141312]/25" />
-        </div>
-
-        <div className="relative mx-auto flex min-h-[540px] max-w-7xl flex-col justify-center px-4 py-20 sm:px-6 lg:min-h-[610px] lg:px-8">
-          <div className="max-w-2xl space-y-6">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#C2A061]/40 bg-black/40 px-3.5 py-1 text-[11px] tracking-[0.22em] text-[#E6C992] uppercase backdrop-blur-xs">
-              <Sparkles className="size-3.5 text-[#C2A061]" />
-              {t('home.heroEyebrow')}
-            </div>
-
-            <h1 className="font-display text-4xl font-medium leading-[1.08] tracking-tight text-[#FAF7F2] sm:text-5xl lg:text-6xl">
-              {t('home.heroTitle')}
-            </h1>
-
-            <p className="max-w-xl text-base leading-relaxed text-[#DDD5C9] sm:text-lg">
-              {t('home.heroSubtitle')}
-            </p>
-
-            <div className="flex flex-wrap items-center gap-3 pt-2">
-              <Button
-                size="lg"
-                className="h-11 bg-[#C2A061] px-6 text-sm font-semibold text-[#171615] hover:bg-[#D2B275]"
-                render={<Link href="/catalog" />}
-              >
-                {t('home.exploreCatalog')}
-                <ArrowRight className="size-4" />
-              </Button>
-              <Button
-                size="lg"
-                variant="outline"
-                className="h-11 border-white/25 bg-white/5 px-6 text-sm text-[#FAF7F2] backdrop-blur-xs hover:bg-white/15 hover:text-white"
-                render={<Link href="/account/become-seller" />}
-              >
-                {t('home.becomeVendorCta')}
-              </Button>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* Compact Boxed Luxury Hero Slider */}
+      <HeroSlider />
 
       {/* Luxury Trust Pillars */}
       <section className="border-b border-border bg-card">
@@ -153,21 +107,22 @@ export default function HomePage() {
             <Link
               key={cat.id}
               href={`/catalog?category=${cat.id}`}
-              className="group relative aspect-[3/4] overflow-hidden rounded-xl border border-border bg-[#171615]"
+              className="group relative flex aspect-[3/4] flex-col overflow-hidden rounded-xl border border-border bg-white transition-all hover:border-[#C2A061]/60 hover:shadow-md"
             >
-              <Image
-                src={categoryImages[cat.id] ?? '/images/perfumes/oud-noir.jpg'}
-                alt={cat.name}
-                fill
-                className="object-cover opacity-80 transition-transform duration-700 group-hover:scale-105 group-hover:opacity-95"
-                sizes="(max-width: 768px) 50vw, 16vw"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
-              <div className="absolute inset-x-3 bottom-3 text-left">
-                <p className="font-display text-lg font-medium leading-tight text-[#FAF7F2]">
+              <div className="relative flex-1 bg-white">
+                <Image
+                  src={categoryImages[cat.id] ?? '/images/perfumes/lv-ombre-nomade-front.jpg'}
+                  alt={cat.name}
+                  fill
+                  className="object-contain p-3 transition-transform duration-500 group-hover:scale-105"
+                  sizes="(max-width: 768px) 50vw, 16vw"
+                />
+              </div>
+              <div className="border-t border-border/60 bg-[#2F1C15] px-3 py-2.5 text-left">
+                <p className="font-display text-sm font-medium leading-tight text-[#FAF7F2] sm:text-base">
                   {getLocalizedField(cat.name, cat.nameKm, locale)}
                 </p>
-                <p className="mt-1 line-clamp-2 text-[11px] text-[#D8CFC2]">
+                <p className="mt-0.5 line-clamp-1 text-[10px] text-[#D8CFC2]">
                   {getLocalizedField(cat.description, cat.descriptionKm, locale)}
                 </p>
               </div>
@@ -190,7 +145,7 @@ export default function HomePage() {
               <p className="mt-2 text-sm text-muted-foreground">{t('home.featuredSubtitle')}</p>
             </div>
             <Button
-              className="bg-[#171615] text-[#FAF7F2] hover:bg-[#2C2926]"
+              className="bg-[#3B241B] text-[#FAF7F2] hover:bg-[#523428]"
               render={<Link href="/catalog" />}
             >
               {t('home.viewAll')}
@@ -234,7 +189,7 @@ export default function HomePage() {
               key={vendor.id}
               className="group overflow-hidden rounded-2xl border border-border bg-card transition-all hover:border-[#C2A061]/60 hover:shadow-lg"
             >
-              <div className="relative h-48 w-full overflow-hidden bg-[#171615]">
+              <div className="relative h-48 w-full overflow-hidden bg-[#3B241B]">
                 <Image
                   src={vendor.bannerImage}
                   alt={vendor.shopName}
@@ -244,7 +199,7 @@ export default function HomePage() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
                 <div className="absolute top-4 left-4">
-                  <Badge className="border-none bg-[#C2A061] text-[#171615]">
+                  <Badge className="border-none bg-[#C2A061] text-[#3B241B]">
                     <Award className="mr-1 size-3" />
                     Verified Maison
                   </Badge>
@@ -290,7 +245,7 @@ export default function HomePage() {
 
       {/* Become a Seller Luxury Callout */}
       <section className="mx-auto mb-16 w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-2xl border border-[#C2A061]/35 bg-[#141312] p-8 text-[#FAF7F2] sm:p-12 lg:p-16">
+        <div className="relative overflow-hidden rounded-2xl border border-[#C2A061]/35 bg-[#2F1C15] p-8 text-[#FAF7F2] sm:p-12 lg:p-16">
           <div className="luxury-grain pointer-events-none absolute inset-0 opacity-60" />
           <div className="relative z-10 grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
             <div className="space-y-4 lg:col-span-8">
@@ -307,7 +262,7 @@ export default function HomePage() {
             <div className="flex flex-col gap-3 sm:flex-row lg:col-span-4 lg:justify-end">
               <Button
                 size="lg"
-                className="h-11 bg-[#C2A061] px-6 font-semibold text-[#171615] hover:bg-[#D2B275]"
+                className="h-11 bg-[#C2A061] px-6 font-semibold text-[#3B241B] hover:bg-[#D2B275]"
                 render={<Link href="/account/become-seller" />}
               >
                 {t('home.sellerBannerCta')}
@@ -317,6 +272,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <StorefrontFooter />
     </div>
   );
 }

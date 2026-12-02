@@ -67,7 +67,7 @@ export default function AdminProductModerationPage() {
               onClick={() => setStatusFilter(st)}
               className={`rounded-md px-2.5 py-1.5 font-medium transition-colors cursor-pointer ${
                 statusFilter === st
-                  ? 'bg-[#171615] text-[#FAF7F2]'
+                  ? 'bg-[#3B241B] text-[#FAF7F2]'
                   : 'text-muted-foreground hover:text-foreground'
               }`}
             >
@@ -106,12 +106,12 @@ export default function AdminProductModerationPage() {
                   <TableRow key={product.id}>
                     <TableCell>
                       <div className="flex items-center gap-3">
-                        <div className="relative h-12 w-10 shrink-0 overflow-hidden rounded bg-[#171615]">
+                        <div className="relative h-12 w-10 shrink-0 overflow-hidden rounded border border-border/60 bg-white">
                           <Image
-                            src={product.images[0] ?? '/images/perfumes/oud-noir.jpg'}
+                            src={product.images[0] ?? '/images/perfumes/lv-ombre-nomade-front.jpg'}
                             alt={product.name}
                             fill
-                            className="object-cover"
+                            className="object-contain p-0.5"
                             sizes="40px"
                           />
                         </div>

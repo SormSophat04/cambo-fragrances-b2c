@@ -106,7 +106,7 @@ export default function AdminCatalogMetaPage() {
         <TabsContent value="brands" className="mt-4 space-y-4">
           <div className="flex justify-end">
             <Button
-              className="bg-[#171615] text-[#FAF7F2]"
+              className="bg-[#3B241B] text-[#FAF7F2]"
               onClick={() =>
                 setBrandDialog({
                   name: '',
@@ -177,7 +177,7 @@ export default function AdminCatalogMetaPage() {
         <TabsContent value="categories" className="mt-4 space-y-4">
           <div className="flex justify-end">
             <Button
-              className="bg-[#171615] text-[#FAF7F2]"
+              className="bg-[#3B241B] text-[#FAF7F2]"
               onClick={() =>
                 setCatDialog({
                   name: '',
@@ -290,7 +290,7 @@ export default function AdminCatalogMetaPage() {
                 <Button type="button" variant="outline" onClick={() => setBrandDialog(null)}>
                   {t('common.cancel')}
                 </Button>
-                <Button type="submit" className="bg-[#171615] text-[#FAF7F2]">
+                <Button type="submit" className="bg-[#3B241B] text-[#FAF7F2]">
                   {t('common.save')}
                 </Button>
               </DialogFooter>
@@ -343,7 +343,7 @@ export default function AdminCatalogMetaPage() {
                 <Button type="button" variant="outline" onClick={() => setCatDialog(null)}>
                   {t('common.cancel')}
                 </Button>
-                <Button type="submit" className="bg-[#171615] text-[#FAF7F2]">
+                <Button type="submit" className="bg-[#3B241B] text-[#FAF7F2]">
                   {t('common.save')}
                 </Button>
               </DialogFooter>

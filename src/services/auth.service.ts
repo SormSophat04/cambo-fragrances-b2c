@@ -18,6 +18,7 @@ export interface UpdateProfileInput {
   phone: string;
   preferredLocale: Locale;
   preferredCurrency: Currency;
+  avatarUrl?: string | null;
   defaultAddress?: ShippingAddress;
 }
 
@@ -106,11 +107,25 @@ export const authService = {
         user.avatarInitials = makeInitials(input.fullName);
         user.preferredLocale = input.preferredLocale;
         user.preferredCurrency = input.preferredCurrency;
+        if (input.avatarUrl !== undefined) {
+          user.avatarUrl = input.avatarUrl || undefined;
+        }
         if (input.defaultAddress) {
           user.defaultAddress = input.defaultAddress;
         }
         return { ...user };
       })
+    );
+  },
+
+  async updateAvatar(userId: string, avatarUrl: string | null): Promise<User> {
+    return simulateLatency(() =>
+      mutateMockDb((db) => {
+        const user = db.users.find((u) => u.id === userId);
+        if (!user) throw new Error('USER_NOT_FOUND');
+        user.avatarUrl = avatarUrl || undefined;
+        return { ...user };
+      }), 15
     );
   },
 

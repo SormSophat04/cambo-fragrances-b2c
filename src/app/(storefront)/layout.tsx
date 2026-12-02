@@ -1,6 +1,5 @@
 import { CartDrawer } from '@/components/storefront/cart-drawer';
 import { MobileBottomNav } from '@/components/storefront/mobile-bottom-nav';
-import { StorefrontFooter } from '@/components/storefront/storefront-footer';
 import { StorefrontHeader } from '@/components/storefront/storefront-header';
 
 export default function StorefrontLayout({ children }: { children: React.ReactNode }) {
@@ -8,7 +7,6 @@ export default function StorefrontLayout({ children }: { children: React.ReactNo
     <div className="flex min-h-screen flex-col bg-background pb-16 lg:pb-0">
       <StorefrontHeader />
       <main className="flex-1">{children}</main>
-      <StorefrontFooter />
       <MobileBottomNav />
       <CartDrawer />
     </div>

@@ -51,12 +51,16 @@ import type {
 } from '@/types/domain';
 
 const IMAGE_CHOICES = [
-  { label: 'Oud Noir', src: '/images/perfumes/oud-noir.jpg' },
-  { label: 'Ivory Jasmine', src: '/images/perfumes/ivory-jasmine.jpg' },
-  { label: 'Rose Velours', src: '/images/perfumes/rose-velours.jpg' },
-  { label: 'Citrus Bergamot', src: '/images/perfumes/citrus-bergamot.jpg' },
-  { label: 'Amber Santal', src: '/images/perfumes/amber-santal.jpg' },
-  { label: 'Vetiver Mist', src: '/images/perfumes/vetiver-mist.jpg' },
+  { label: 'LV Ombre Nomade', src: '/images/perfumes/lv-ombre-nomade-front.jpg' },
+  { label: 'LV Matière Noire', src: '/images/perfumes/lv-matiere-noire.jpg' },
+  { label: 'LV Attrape-Rêves', src: '/images/perfumes/lv-attrape-reves.webp' },
+  { label: 'LV Imagination', src: '/images/perfumes/lv-imagination.jpg' },
+  { label: "LV L'Immensité", src: '/images/perfumes/lv-limmensite.jpg' },
+  { label: 'LV Météore', src: '/images/perfumes/lv-meteore.webp' },
+  { label: 'LV Les Sables Roses', src: '/images/perfumes/lv-les-sables-roses.jpg' },
+  { label: 'LV Afternoon Swim', src: '/images/perfumes/lv-afternoon-swim-front.jpg' },
+  { label: 'LV Fleur du Désert', src: '/images/perfumes/lv-fleur-du-desert.webp' },
+  { label: 'LV Pacific Chill', src: '/images/perfumes/lv-pacific-chill.webp' },
 ];
 
 interface VariantDraft {
@@ -104,7 +108,7 @@ function createEmptyDraft(defaultBrandId: string, defaultCategoryId: string): Pr
     topNotes: 'Bergamot, Kampot Pepper',
     heartNotes: 'Jasmine, Rose',
     baseNotes: 'Sandalwood, Musk',
-    image: '/images/perfumes/oud-noir.jpg',
+    image: '/images/perfumes/lv-ombre-nomade-front.jpg',
     isPublished: true,
     variants: [
       { sizeMl: 30, sku: 'NEW-030', priceUsd: 85, stock: 10, isActive: true },
@@ -166,7 +170,7 @@ export default function SellerProductsPage() {
       topNotes: product.topNotes.join(', '),
       heartNotes: product.heartNotes.join(', '),
       baseNotes: product.baseNotes.join(', '),
-      image: product.images[0] ?? '/images/perfumes/oud-noir.jpg',
+      image: product.images[0] ?? '/images/perfumes/lv-ombre-nomade-front.jpg',
       isPublished: product.isPublished,
       variants,
     });
@@ -238,7 +242,7 @@ export default function SellerProductsPage() {
           </p>
           <h1 className="mt-1 font-display text-3xl font-medium">{t('seller.products')}</h1>
         </div>
-        <Button className="bg-[#171615] text-[#FAF7F2]" onClick={openCreate}>
+        <Button className="bg-[#3B241B] text-[#FAF7F2]" onClick={openCreate}>
           <Plus className="size-4 text-[#C2A061]" />
           {t('seller.addProduct')}
         </Button>
@@ -285,12 +289,12 @@ export default function SellerProductsPage() {
                   <TableRow key={product.id}>
                     <TableCell>
                       <div className="flex items-center gap-3">
-                        <div className="relative h-12 w-10 shrink-0 overflow-hidden rounded bg-[#171615]">
+                        <div className="relative h-12 w-10 shrink-0 overflow-hidden rounded border border-border/60 bg-white">
                           <Image
-                            src={product.images[0] ?? '/images/perfumes/oud-noir.jpg'}
+                            src={product.images[0] ?? '/images/perfumes/lv-ombre-nomade-front.jpg'}
                             alt={product.name}
                             fill
-                            className="object-cover"
+                            className="object-contain p-0.5"
                             sizes="40px"
                           />
                         </div>
@@ -610,7 +614,7 @@ export default function SellerProductsPage() {
                 <Button
                   type="submit"
                   disabled={upsertMutation.isPending}
-                  className="bg-[#171615] text-[#FAF7F2]"
+                  className="bg-[#3B241B] text-[#FAF7F2]"
                 >
                   {t('common.save')}
                 </Button>

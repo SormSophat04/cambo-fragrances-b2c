@@ -164,7 +164,7 @@ export default function SellerPromotionsPage() {
           </p>
           <h1 className="mt-1 font-display text-3xl font-medium">{t('seller.promotions')}</h1>
         </div>
-        <Button className="bg-[#171615] text-[#FAF7F2]" onClick={openCreate}>
+        <Button className="bg-[#3B241B] text-[#FAF7F2]" onClick={openCreate}>
           <Plus className="size-4 text-[#C2A061]" />
           {t('seller.newPromotion')}
         </Button>
@@ -178,7 +178,7 @@ export default function SellerPromotionsPage() {
           title="No Promotions Yet"
           description="Create percentage or fixed-USD boutique privilege codes redeemable in the Scentora cart."
           action={
-            <Button className="bg-[#171615] text-[#FAF7F2]" onClick={openCreate}>
+            <Button className="bg-[#3B241B] text-[#FAF7F2]" onClick={openCreate}>
               {t('seller.newPromotion')}
             </Button>
           }
@@ -203,7 +203,7 @@ export default function SellerPromotionsPage() {
                 {promotions.map((promo) => (
                   <TableRow key={promo.id}>
                     <TableCell>
-                      <Badge className="bg-[#171615] font-mono text-xs text-[#E6C992]">
+                      <Badge className="bg-[#3B241B] font-mono text-xs text-[#E6C992]">
                         {promo.code}
                       </Badge>
                     </TableCell>
@@ -340,7 +340,7 @@ export default function SellerPromotionsPage() {
               <Button
                 type="submit"
                 disabled={upsertPromo.isPending}
-                className="bg-[#171615] text-[#FAF7F2]"
+                className="bg-[#3B241B] text-[#FAF7F2]"
               >
                 {t('common.save')}
               </Button>

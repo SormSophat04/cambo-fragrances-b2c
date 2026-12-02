@@ -12,16 +12,16 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
   return (
     <div className="grid min-h-screen grid-cols-1 bg-[#FAF7F2] lg:grid-cols-12">
       {/* Left Luxury Editorial Panel */}
-      <div className="relative hidden overflow-hidden bg-[#141312] text-[#FAF7F2] lg:col-span-5 lg:flex lg:flex-col lg:justify-between lg:p-12">
+      <div className="relative hidden overflow-hidden bg-[#2F1C15] text-[#FAF7F2] lg:col-span-5 lg:flex lg:flex-col lg:justify-between lg:p-12">
         <Image
-          src="/images/perfumes/oud-noir.jpg"
+          src="/images/banners/hero.jpg"
           alt="Scentora Haute Parfumerie"
           fill
           loading="eager"
           sizes="(max-width: 1024px) 1px, 42vw"
           className="object-cover opacity-45"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#141312]/80 via-[#141312]/50 to-[#141312]/95" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#2F1C15]/80 via-[#2F1C15]/50 to-[#2F1C15]/95" />
 
         <div className="relative z-10 flex items-center justify-between">
           <Link
@@ -47,7 +47,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           </p>
         </div>
 
-        <div className="relative z-10 flex items-center justify-between border-t border-white/15 pt-6 text-xs text-[#BEB5A8]">
+        <div className="relative z-10 flex items-center justify-between border-t border-white/15 pt-6 text-xs text-[#BDB4A7]">
           <span>Phnom Penh · Siem Reap · Kampot</span>
           <span>EN / ខ្មែរ · USD / KHR</span>
         </div>

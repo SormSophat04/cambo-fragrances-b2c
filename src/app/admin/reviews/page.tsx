@@ -53,7 +53,7 @@ export default function AdminReviewsPage() {
               onClick={() => setFilter(st)}
               className={`rounded-md px-3 py-1.5 font-medium transition-colors cursor-pointer ${
                 filter === st
-                  ? 'bg-[#171615] text-[#FAF7F2]'
+                  ? 'bg-[#3B241B] text-[#FAF7F2]'
                   : 'text-muted-foreground hover:text-foreground'
               }`}
             >

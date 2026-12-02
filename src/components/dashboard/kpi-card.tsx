@@ -20,7 +20,7 @@ export function KpiCard({
       className={cn(
         'rounded-xl border p-5 transition-colors',
         highlight
-          ? 'border-[#C2A061]/60 bg-[#171615] text-[#FAF7F2]'
+          ? 'border-[#C2A061]/60 bg-[#3B241B] text-[#FAF7F2]'
           : 'border-border bg-card text-foreground'
       )}
     >

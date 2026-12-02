@@ -276,7 +276,7 @@ export default function CheckoutPage() {
             ))}
           </div>
           <div className="flex flex-wrap justify-center gap-3 pt-2">
-            <Button className="bg-[#171615] text-[#FAF7F2]" render={<Link href="/account/orders" />}>
+            <Button className="bg-[#3B241B] text-[#FAF7F2]" render={<Link href="/account/orders" />}>
               {t('checkout.viewOrders')}
             </Button>
             <Button variant="outline" render={<Link href="/catalog" />}>
@@ -296,7 +296,7 @@ export default function CheckoutPage() {
           title={t('checkout.title')}
           description={t('checkout.signInRequired')}
           action={
-            <Button className="bg-[#171615] text-[#FAF7F2]" render={<Link href="/login" />}>
+            <Button className="bg-[#3B241B] text-[#FAF7F2]" render={<Link href="/login" />}>
               {t('nav.signIn')}
             </Button>
           }
@@ -313,7 +313,7 @@ export default function CheckoutPage() {
           title={t('cart.emptyTitle')}
           description={t('cart.emptyDesc')}
           action={
-            <Button className="bg-[#171615] text-[#FAF7F2]" render={<Link href="/catalog" />}>
+            <Button className="bg-[#3B241B] text-[#FAF7F2]" render={<Link href="/catalog" />}>
               {t('cart.continueShopping')}
             </Button>
           }
@@ -333,7 +333,7 @@ export default function CheckoutPage() {
 
       <Alert className="mb-8 border-[#C2A061]/50 bg-[#F4ECDF]/70">
         <Info className="size-4 text-[#9A7A3F]" />
-        <AlertDescription className="text-xs text-[#3F3931]">
+        <AlertDescription className="text-xs text-[#4A2E23]">
           {t('checkout.simulationBanner')}
         </AlertDescription>
       </Alert>
@@ -353,7 +353,7 @@ export default function CheckoutPage() {
                   variant="outline"
                   size="sm"
                   onClick={handleStartEditLocation}
-                  className="gap-1.5 border-[#C2A061]/50 text-xs hover:border-[#171615] hover:bg-[#171615] hover:text-[#FAF7F2]"
+                  className="gap-1.5 border-[#C2A061]/50 text-xs hover:border-[#3B241B] hover:bg-[#3B241B] hover:text-[#FAF7F2]"
                 >
                   <Pencil className="size-3.5" />
                   {t('checkout.changeLocation')}
@@ -478,7 +478,7 @@ export default function CheckoutPage() {
                     size="sm"
                     disabled={updateDefaultAddress.isPending}
                     onClick={handleSaveLocation}
-                    className="bg-[#171615] text-[#FAF7F2] hover:bg-[#2C2926]"
+                    className="bg-[#3B241B] text-[#FAF7F2] hover:bg-[#523428]"
                   >
                     {t('checkout.saveLocation')}
                   </Button>
@@ -502,7 +502,7 @@ export default function CheckoutPage() {
                     className={cn(
                       'flex items-start gap-3 rounded-xl border p-4 text-left transition-all cursor-pointer',
                       active
-                        ? 'border-[#171615] bg-[#171615] text-[#FAF7F2]'
+                        ? 'border-[#3B241B] bg-[#3B241B] text-[#FAF7F2]'
                         : 'border-border bg-background hover:border-[#C2A061]'
                     )}
                   >
@@ -574,7 +574,7 @@ export default function CheckoutPage() {
               type="submit"
               size="lg"
               disabled={checkoutMutation.isPending}
-              className="h-11 w-full bg-[#171615] text-sm font-semibold text-[#FAF7F2] hover:bg-[#2C2926]"
+              className="h-11 w-full bg-[#3B241B] text-sm font-semibold text-[#FAF7F2] hover:bg-[#523428]"
             >
               {checkoutMutation.isPending ? t('checkout.placingOrder') : t('checkout.placeOrder')}
             </Button>

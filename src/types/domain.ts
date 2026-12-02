@@ -62,6 +62,7 @@ export interface User {
   isProvisionedAdmin?: boolean;
   isActive: boolean;
   avatarInitials: string;
+  avatarUrl?: string;
   defaultAddress?: ShippingAddress;
   preferredLocale: Locale;
   preferredCurrency: Currency;

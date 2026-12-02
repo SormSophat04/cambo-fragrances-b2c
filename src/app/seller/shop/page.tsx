@@ -26,10 +26,10 @@ import {
 import { CAMBODIA_PROVINCES } from '@/types/domain';
 
 const BANNER_OPTIONS = [
-  { label: 'Atelier Gold & Slate', src: '/images/banners/hero.jpg' },
-  { label: 'Oud Noir Obsidian', src: '/images/perfumes/oud-noir.jpg' },
-  { label: 'Amber Santal Warmth', src: '/images/perfumes/amber-santal.jpg' },
-  { label: 'Ivory Jasmine Light', src: '/images/perfumes/ivory-jasmine.jpg' },
+  { label: 'Atelier Gold & Espresso', src: '/images/banners/hero.jpg' },
+  { label: 'LV Ombre Nomade', src: '/images/perfumes/lv-ombre-nomade-front.jpg' },
+  { label: 'LV Imagination', src: '/images/perfumes/lv-imagination.jpg' },
+  { label: 'LV Afternoon Swim', src: '/images/perfumes/lv-afternoon-swim-front.jpg' },
 ];
 
 const shopSchema = z.object({
@@ -110,7 +110,7 @@ export default function SellerShopProfilePage() {
       </div>
 
       {/* Live Banner Preview */}
-      <div className="relative h-48 overflow-hidden rounded-2xl border border-border bg-[#171615] text-[#FAF7F2]">
+      <div className="relative h-48 overflow-hidden rounded-2xl border border-border bg-[#3B241B] text-[#FAF7F2]">
         <Image
           src={watchedBannerImage || '/images/banners/hero.jpg'}
           alt="Banner preview"
@@ -224,7 +224,7 @@ export default function SellerShopProfilePage() {
               <Button
                 type="submit"
                 disabled={updateShop.isPending}
-                className="bg-[#171615] text-[#FAF7F2]"
+                className="bg-[#3B241B] text-[#FAF7F2]"
               >
                 {t('common.save')}
               </Button>

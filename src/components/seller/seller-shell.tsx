@@ -79,12 +79,12 @@ export function SellerShell({ children }: { children: React.ReactNode }) {
                 )}
                 <div className="flex flex-wrap justify-center gap-3">
                   {isUnauth ? (
-                    <Button className="bg-[#171615] text-[#FAF7F2]" render={<Link href="/login" />}>
+                    <Button className="bg-[#3B241B] text-[#FAF7F2]" render={<Link href="/login" />}>
                       {t('nav.signIn')}
                     </Button>
                   ) : (
                     <Button
-                      className="bg-[#171615] text-[#FAF7F2]"
+                      className="bg-[#3B241B] text-[#FAF7F2]"
                       render={<Link href="/account/become-seller" />}
                     >
                       {t('seller.goToApplication')}

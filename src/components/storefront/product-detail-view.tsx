@@ -100,7 +100,7 @@ export function ProductDetailView({ slug }: { slug: string }) {
           title={t('product.notFound')}
           description={t('product.notFoundDesc')}
           action={
-            <Button className="bg-[#171615] text-[#FAF7F2]" render={<Link href="/catalog" />}>
+            <Button className="bg-[#3B241B] text-[#FAF7F2]" render={<Link href="/catalog" />}>
               {t('cart.continueShopping')}
             </Button>
           }
@@ -180,13 +180,13 @@ export function ProductDetailView({ slug }: { slug: string }) {
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
         {/* Imagery */}
         <div className="space-y-4 lg:col-span-6">
-          <div className="relative aspect-[3/4] overflow-hidden rounded-2xl border border-border bg-[#171615]">
+          <div className="relative aspect-[3/4] overflow-hidden rounded-2xl border border-border bg-white">
             <Image
-              src={product.images[selectedImageIdx] ?? product.images[0] ?? '/images/perfumes/oud-noir.jpg'}
+              src={product.images[selectedImageIdx] ?? product.images[0] ?? '/images/perfumes/lv-ombre-nomade-front.jpg'}
               alt={product.name}
               fill
               loading="eager"
-              className="object-cover"
+              className="object-contain p-6 sm:p-10"
               sizes="(max-width: 1024px) 100vw, 50vw"
             />
           </div>
@@ -198,13 +198,13 @@ export function ProductDetailView({ slug }: { slug: string }) {
                   type="button"
                   onClick={() => setSelectedImageIdx(idx)}
                   className={cn(
-                    'relative h-20 w-16 overflow-hidden rounded-lg border-2 transition-all cursor-pointer',
+                    'relative h-20 w-16 overflow-hidden rounded-lg border-2 bg-white transition-all cursor-pointer',
                     selectedImageIdx === idx
                       ? 'border-[#C2A061] ring-2 ring-[#C2A061]/30'
-                      : 'border-transparent opacity-70 hover:opacity-100'
+                      : 'border-border opacity-75 hover:opacity-100'
                   )}
                 >
-                  <Image src={img} alt="" fill className="object-cover" sizes="64px" />
+                  <Image src={img} alt="" fill className="object-contain p-1" sizes="64px" />
                 </button>
               ))}
             </div>
@@ -296,7 +296,7 @@ export function ProductDetailView({ slug }: { slug: string }) {
                     className={cn(
                       'flex flex-col items-center rounded-xl border p-3 text-center transition-all cursor-pointer',
                       selected
-                        ? 'border-[#171615] bg-[#171615] text-[#FAF7F2] shadow-sm'
+                        ? 'border-[#3B241B] bg-[#3B241B] text-[#FAF7F2] shadow-sm'
                         : 'border-border bg-card hover:border-[#C2A061]',
                       soldOut && 'opacity-55'
                     )}
@@ -344,7 +344,7 @@ export function ProductDetailView({ slug }: { slug: string }) {
               size="lg"
               disabled={!activeVariant || activeVariant.stock <= 0}
               onClick={handleAddToBag}
-              className="h-11 w-full bg-[#171615] text-sm font-semibold text-[#FAF7F2] hover:bg-[#2C2926] sm:w-auto sm:flex-1"
+              className="h-11 w-full bg-[#3B241B] text-sm font-semibold text-[#FAF7F2] hover:bg-[#523428] sm:w-auto sm:flex-1"
             >
               <ShoppingBag className="size-4 text-[#C2A061]" />
               {!activeVariant || activeVariant.stock <= 0
@@ -536,7 +536,7 @@ export function ProductDetailView({ slug }: { slug: string }) {
                 <Button
                   type="submit"
                   disabled={submitReviewMutation.isPending}
-                  className="w-full bg-[#171615] text-[#FAF7F2]"
+                  className="w-full bg-[#3B241B] text-[#FAF7F2]"
                 >
                   {t('product.submitReview')}
                 </Button>

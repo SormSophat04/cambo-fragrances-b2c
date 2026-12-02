@@ -34,7 +34,7 @@ export function VendorBoutiqueView({ slug }: { slug: string }) {
           title="Boutique Unavailable"
           description="This fragrance house is either suspended or does not exist."
           action={
-            <Button className="bg-[#171615] text-[#FAF7F2]" render={<Link href="/boutiques" />}>
+            <Button className="bg-[#3B241B] text-[#FAF7F2]" render={<Link href="/boutiques" />}>
               {t('nav.boutiques')}
             </Button>
           }
@@ -47,7 +47,7 @@ export function VendorBoutiqueView({ slug }: { slug: string }) {
 
   return (
     <div className="flex flex-col">
-      <section className="relative overflow-hidden bg-[#141312] text-[#FAF7F2]">
+      <section className="relative overflow-hidden bg-[#2F1C15] text-[#FAF7F2]">
         <Image
           src={vendor.bannerImage}
           alt={vendor.shopName}
@@ -56,9 +56,9 @@ export function VendorBoutiqueView({ slug }: { slug: string }) {
           sizes="100vw"
           className="object-cover opacity-40"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#141312] via-[#141312]/70 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#2F1C15] via-[#2F1C15]/70 to-transparent" />
         <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-          <Badge className="mb-4 border-none bg-[#C2A061] text-[#171615]">
+          <Badge className="mb-4 border-none bg-[#C2A061] text-[#3B241B]">
             <Award className="mr-1 size-3.5" />
             Verified Scentora Maison
           </Badge>
